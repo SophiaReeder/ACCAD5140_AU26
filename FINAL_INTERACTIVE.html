@@ -72,6 +72,7 @@
 		line-height: 1.25;
 		color: #193b54;
 		margin-bottom: 0.75rem;
+		text-align: center;
 	}
 
 	.project-meta-row p,
@@ -564,10 +565,9 @@
 </head>
 
 <body>
-	<!-- MULTIPLE BREAKPOINTS -->
 	<!-- XS < 576,   SM >= 576,   MD >= 768,   LG >= 1024,   XL >= 1280,   2XL >= 1536 -->
 	<div class="container-fluid">
-		<!-- STICKY AUTO-HIDE NAVBAR -->
+		<!-- Navigation -->
 		<div class="row site-navbar align-items-center" id="mainNavbar">
 			<div class="col-sm-12 col-md-4 col-lg-4">
 				<button class="nav-pill-btn nav-brand-btn" onclick="window.location.href='FINAL_HOME.html'">
@@ -582,11 +582,12 @@
 			</div>
 		</div>
 
-		<!-- Top UI Section Heading with Line -->
+		<!-- UI Header -->
 		<div class="row section-heading-row">
-			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">UI</div>
+			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">UI/UX</div>
 		</div>
 		
+		<!-- AnatoMoves -->
 		<div class="row project-title-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<h2 class="project-title">ANATOMOVES</h2>
@@ -594,7 +595,7 @@
 		</div>
 		
 		<div class="row showcase-media-row g-4">
-			<!-- Centered Looping Video with Hover Image Overlay -->
+			<!-- Video -->
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="showcase-video-stage">
 					<video loop muted playsinline controls preload="metadata" poster="final-images/anatomoves-img1.png"><source src="final-vid/Design Your Anatomy Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
@@ -602,18 +603,18 @@
 				</div>
 			</div>
 	
-			<!-- 4 Full-Fill Images Below -->
+			<!-- 4 hover images -->
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/am-ex-img1.png" alt="AnatoMoves showcase 1">
+				<img class="thumb" src="final-images/UI/am-ex-img1.png" alt="AnatoMoves image 1">
 			</div>
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/am-ex-img2.png" alt="AnatoMoves showcase 2">
+				<img class="thumb" src="final-images/UI/am-ex-img2.png" alt="AnatoMoves image 2">
 			</div>
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/am-ex-img3.png" alt="AnatoMoves showcase 3">
+				<img class="thumb" src="final-images/UI/am-ex-img3.png" alt="AnatoMoves image 3">
 			</div>
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/am-ex-img4.png" alt="AnatoMoves showcase 4">
+				<img class="thumb" src="final-images/UI/am-ex-img4.png" alt="AnatoMoves image 4">
 			</div>
 		</div>
 		
@@ -624,10 +625,13 @@
 					<span class="work-tag">Mocap</span>
 					<span class="work-tag">Education</span>
 				</div>
-				<p>An interface created for customizing educational anatomy sessions using real-time motion capture technology.</p>
+				<p>AnatoMoves is a collaborative research project exploring nontraditional ways of teaching anatomy fundamentals through activity-based instruction. <br>
+				To be fully realized as an educational tool, a user interface was needed to bridge the gap between the developers of the program and the instructor. The finalized interface includes model customization, pose and camera selectors, a way to save particular configurations of the model, and button mapping for certain features.
+				</p>
 			</div>
 		</div>
 		
+		<!-- DnD -->
 		<div class="row project-title-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<h2 class="project-title">DUNGEONS &amp; DRAGONS AR</h2>
@@ -635,26 +639,26 @@
 		</div>
 		
 		<div class="row showcase-media-row g-4">
-			<!-- Centered Looping Video with Hover Image Overlay -->
+			<!-- Video -->
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="showcase-video-stage">
-					<video class="dndVideo" loop muted playsinline controls preload="none" poster="final-images/dnd-img1.png"><source data-src="final-vid/Dungeons & Drawings AR App _ Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+					<video id="dndVideo" loop muted playsinline controls preload="none" poster="final-images/dnd-img1.png"><source src="final-vid/Dungeons & Drawings AR App _ Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 					<img src="" alt="" class="video-hover-preview" aria-hidden="true">
 				</div>
 			</div>
 	
-			<!-- 4 Full-Fill Images Below -->
+			<!-- 4 hover images -->
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/dnd-ex-img-1.png" loading="lazy" alt="Dungeons &amp; Dragons AR showcase 1">
+				<img class="thumb" src="final-images/UI/dnd-ex-img-1.png" alt="Dungeons &amp; Dragons AR image 1">
 			</div>
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/dnd-ex-img2.png" loading="lazy" alt="Dungeons &amp; Dragons AR showcase 2">
+				<img class="thumb" src="final-images/UI/dnd-ex-img2.png" alt="Dungeons &amp; Dragons AR image 2">
 			</div>
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/dnd-ex-img3.png" loading="lazy" alt="Dungeons &amp; Dragons AR showcase 3">
+				<img class="thumb" src="final-images/UI/dnd-ex-img3.png" alt="Dungeons &amp; Dragons AR image 3">
 			</div>
 			<div class="col-sm-12 col-md-6 col-lg-3">
-				<img src="final-images/UI/dnd-ex-img4.png" loading="lazy" alt="Dungeons &amp; Dragons AR showcase 4">
+				<img class="thumb" src="final-images/UI/dnd-ex-img4.png" alt="Dungeons &amp; Dragons AR image 4">
 			</div>
 		</div>
 		
@@ -665,10 +669,11 @@
 					<span class="work-tag">Game</span>
 					<span class="work-tag">Education</span>
 				</div>
-				<p>Paragraph here</p>
+				<p>Dungeons &amp; Drawings is an AR (augmented reality) application made for teaching children about different creatures. Based on the traits you pick, interact with a picture book in different ways.</p>
 			</div>
 		</div>
 		
+		<!-- Smaller cards -->
 		<div class="row two-col-projects-row g-4">
 			<div class="col-sm-12 col-md-6 col-lg-6">
 				<div id="themeCard" class="card-body">
@@ -693,7 +698,7 @@
 						<span class="work-tag">Non-profit</span>
 						<span class="work-tag">Awards Winners</span>
 					</div>
-					<p>Extra Words</p>
+					<p>Ctrl + Shift is a competition for student from 9th-12th grades and encourages them to get involved with technology at an early age.</p>
 					<button class="nav-pill-btn">See More</button>
 				</div>
 			</div>
@@ -709,7 +714,7 @@
 						<span class="work-tag">Point &amp; Click</span>
 						<span class="work-tag">Management</span>
 					</div>
-					<p>Extra Words</p>
+					<p>Role Call is a short point &amp; click task management game demo requiring players to make it through a theater rehearsal while everything goes wrong.</p>
 					<button class="nav-pill-btn">See More</button>
 				</div>
 			</div>
@@ -722,7 +727,7 @@
 						<span class="work-tag">Point &amp; Click</span>
 						<span class="work-tag">Cozy</span>
 					</div>
-					<p>Extra Words</p>
+					<p>Observe Amber, a culinary student starting a new chapter in her life. Interact with her environment, influence her mood, and decide whether to offer support or stir up trouble.</p>
 					<button class="nav-pill-btn">See More</button>
 				</div>
 			</div>
@@ -779,43 +784,29 @@
 	</div>
 
 	<script>
-		document.querySelectorAll('.showcase-media-row').forEach((row) => {
+		// Find all the thumbnail images
+		const thumbs = document.querySelectorAll('.thumb');
+
+		// Loop through thumbnails
+		for (let i = 0; i < thumbs.length; i++) {
+			const thumb = thumbs[i];
+
+			// Find the matching preview overlay inside the same project row
+			const row = thumb.closest('.showcase-media-row');
 			const preview = row.querySelector('.video-hover-preview');
-			const thumbnails = row.querySelectorAll(':scope > div:not(:first-child) img');
 
-			if (!preview) return;
+			// Show image over video on mouse enter
+			thumb.onmouseenter = function () {
+				preview.src = thumb.src;
+				preview.classList.add('is-visible');
+			};
 
-			thumbnails.forEach((thumb) => {
-				thumb.addEventListener('mouseenter', () => {
-					preview.src = thumb.src;
-					preview.alt = thumb.alt;
-					preview.classList.add('is-visible');
-				});
-
-				thumb.addEventListener('mouseleave', () => {
-					preview.classList.remove('is-visible');
-				});
-			});
-		});
-
-		const dndVideo = document.querySelectorAll('video.dndVideo');
-		if ('IntersectionObserver' in window) {
-			const videoObserver = new IntersectionObserver((entries, observer) => {
-				entries.forEach((entry) => {
-					if (!entry.isIntersecting) return;
-					const video = entry.target;
-					const source = video.querySelector('source[data-src]');
-					if (source) {
-						source.src = source.dataset.src;
-						source.removeAttribute('data-src');
-						video.load();
-					}
-					observer.unobserve(video);
-				});
-			}, { rootMargin: '300px 0px' });
-
-			dndVideo.forEach((video) => videoObserver.observe(video));
+			// Hide image when mouse leaves
+			thumb.onmouseleave = function () {
+				preview.classList.remove('is-visible');
+			};
 		}
+
 	</script>
 </body>
 </html>
