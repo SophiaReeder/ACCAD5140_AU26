@@ -1,66 +1,83 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="Keywords" content="HTML, CSS, JavaScript, Image Resizer, Labeler">
-    <meta name="Description" content="Exercise 3 - JavaScript Application">
+    <meta name="Keywords" content="Sophia Reeder, UI/UX Designer, Animator, Portfolio, Interactive Media">
+    <meta name="Description" content="About Sophia Reeder — UI/UX Designer and Animator.">
     <meta name="author" content="Sophia Reeder">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <title>Sophia Reeder Portfolio About</title>
 
-    <!-- GOOGLE FONTS: PLUS JAKARTA SANS -->
+    <!-- Cool fonts I'm using -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
-    <!-- BOOTSTRAP & CSS REFERENCES -->
+    <!-- Bootstrap & CSS -->
     <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/grid.css">
-    <link rel="stylesheet" href="css/Class3_firstCSSPage.css">
-    <script src="js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/bootstrap.bundle.min.js"></script>
 	
-	<style>
-	/* CSS HERE */
-	/* 5.3 BOOTSTRAP VERSION */
-	[class^="col-"], [class*=" col-"] {
-		padding-top: 0;
-		padding-bottom: 0;
-		border: 1px solid rgba(86, 61, 124, 0.2);
-	} /* END OF CLASS */
-
-	/* DEFAULT FONT FAMILY & BASE SIZE */
-	html {
-		font-size: 16px;
-	}
-
+<style>
+	/* CSS STARTS HERE */
 	body {
-		font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-family: 'Plus Jakarta Sans', sans-serif;
 		font-weight: 400;
 		line-height: 1.65;
-		letter-spacing: 0.01em;
 		color: #193b54;
 	}
 
-	/* TYPOGRAPHY HIERARCHY */
-	.section-heading {
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: #193b54;
+	/* Blue background */
+	.site-navbar,
+	.site-footer {
+		background-color: #193b54;
 	}
 
-	.about-bio-text {
+	/* Light paragraph text */
+	.about-bio-text p,
+	.footer-info p,
+	.footer-link-item {
 		font-weight: 300;
-		line-height: 1.75;
 	}
 
+	/* Section heading with line */
+	.section-heading {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+	}
+
+	.section-heading::after {
+		content: "";
+		flex: 1;
+		height: 1.5px;
+		background-color: #c3ccd6;
+	}
+
+	/* About Section */
+	.about-bio-text h1 {
+		font-family: 'Gochi Hand', cursive;
+		margin-bottom: 1rem;
+	}
+
+	.about-bio-text p {
+		line-height: 1.75;
+		margin-bottom: 1rem;
+	}
+
+	.about-bio-text p:last-child {
+		margin-bottom: 0;
+	}
+
+	/* Tool Stack */
 	.tool-stack-label,
 	.form-label-col {
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		color: #193b54;
 	}
 
 	.tool-stack-icons {
@@ -71,8 +88,15 @@
 	}
 
 	.tool-stack-icons img {
-		max-height: 56px;
+		max-height: 52px;
 		width: auto;
+	}
+
+	/* Contact Form */
+	.contact-section {
+		background-color: #E6EDF6;
+		margin-left: -0.75rem;
+		margin-right: -0.75rem;
 	}
 
 	.contact-input {
@@ -85,26 +109,57 @@
 	}
 
 	.contact-input:focus {
-		border-color: #193b54;
-		box-shadow: 0 0 0 0.2rem rgba(25, 59, 84, 0.15);
+		border-color: #00668A;
+		box-shadow: 0 0 0 0.2rem rgba(0, 102, 138, 0.15);
 	}
 
-	/* STICKY AUTO-HIDE NAVBAR BASE CSS */
+	/* Navigation */
 	.site-navbar {
 		position: sticky;
 		top: 0;
 		z-index: 1030;
-		background-color: #193b54;
-		transition: transform 0.35s ease;
 	}
 
-	.site-navbar.nav-hidden {
-		transform: translateY(-100%);
+	.nav-pill-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #00668A;
+		color: #ffffff;
+		border: none;
+		border-radius: 999px;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+		transition: background-color 0.2s ease, transform 0.2s ease;
+		cursor: pointer;
 	}
 
-	/* FOOTER BASE CSS */
+	.nav-pill-btn:hover {
+		background-color: #007aa6;
+		transform: translateY(-1px);
+	}
+
+	.nav-brand-btn {
+		position: relative;
+	}
+
+	.nav-avatar {
+		position: absolute;
+		bottom: 0;
+		object-fit: contain;
+	}
+
+	.nav-link-group {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		flex-wrap: wrap;
+	}
+
+	/* Footer */
 	.site-footer {
-		background-color: #193b54;
 		color: #ffffff;
 	}
 
@@ -120,23 +175,16 @@
 
 	.footer-info p {
 		margin: 0;
-		font-weight: 300;
-		line-height: 1.55;
-	}
-
-	.footer-brand-line {
-		letter-spacing: 0.05em;
 	}
 
 	.footer-copy {
-		margin-top: 0.45rem !important;
+		margin-top: 0.45rem;
 		opacity: 0.9;
 	}
 
 	.footer-links {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
 		gap: 0.6rem;
 	}
 
@@ -145,11 +193,9 @@
 		align-items: center;
 		gap: 0.65rem;
 		color: #ffffff;
-		font-weight: 300;
-		letter-spacing: 0.02em;
 		text-decoration: underline;
 		text-underline-offset: 4px;
-		transition: opacity 0.2s ease, transform 0.2s ease;
+		transition: color 0.2s ease, transform 0.2s ease;
 	}
 
 	.footer-link-item:hover {
@@ -160,458 +206,373 @@
 	.footer-icon {
 		width: 16px;
 		height: 16px;
-		flex-shrink: 0;
-	}
-
-	/* UNIFIED PILL BUTTON BASE CSS */
-	.nav-pill-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		background-color: #3b617d;
-		color: #ffffff;
-		border: none;
-		border-radius: 999px;
-		font-family: 'Plus Jakarta Sans', sans-serif;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		line-height: 1;
-		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-		transition: background-color 0.2s ease, transform 0.2s ease;
-		cursor: pointer;
-	}
-
-	.nav-pill-btn:hover {
-		background-color: #497494;
-		transform: translateY(-1px);
-	}
-
-	/* SEE MORE BUTTON VARIANT */
-	.btn-see-more {
-		background-color: #9D769C;
-	}
-
-	.btn-see-more:hover {
-		background-color: #845e83;
-	}
-
-	.nav-brand-btn {
-		position: relative;
-		overflow: visible;
-	}
-
-	.nav-avatar {
-		position: absolute;
-		bottom: 0;
 		object-fit: contain;
-		object-position: bottom;
-		border-radius: 4px;
 	}
 
-	.nav-link-group {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		flex-wrap: wrap;
-	}
-
-	/* MOST CSS SHOULD BE WITHIN A MEDIA QUERY */
-	/* ADJUST CSS FOR BREAKPOINTS - CSS FOR LARGE SCREENS */
-	@media (min-width: 1024px) and (max-width: 2560px) {
-		.site-navbar {
-			padding: calc(24px + 0.55rem) 4rem 0.55rem 4rem;
+	/* Desktop (LG) */
+	@media (min-width: 1024px) {
+		.page-section {
+			padding-left: 4rem;
+			padding-right: 4rem;
 		}
-
+		.site-navbar {
+			padding-top: 1.4rem;
+			padding-bottom: 0.55rem;
+		}
 		.about-hero-row {
-			padding: 4rem 4rem 2.75rem 4rem;
+			padding-top: 4rem;
+			padding-bottom: 2.75rem;
 			align-items: center;
 		}
-
-		.about-bio-text {
+		.about-bio-text,
+		.tool-stack-icons {
 			padding-left: 2.75rem;
+		}
+		.about-bio-text h1 {
+			font-size: 3.25rem;
+		}
+		.about-bio-text p {
 			font-size: 1.05rem;
 		}
-
 		.tool-stack-row {
-			padding: 1.5rem 4rem 3rem 4rem;
+			padding-top: 1.5rem;
+			padding-bottom: 3rem;
 			align-items: center;
 		}
-
 		.tool-stack-label,
-		.form-label-col {
+		.form-label-col,
+		.section-heading {
 			font-size: 0.95rem;
 		}
-
 		.section-heading-row {
-			padding: 3rem 4rem 1.25rem 4rem;
+			padding-top: 3rem;
+			padding-bottom: 1.25rem;
 		}
-
-		.section-heading {
-			font-size: 1.35rem;
-		}
-
 		.contact-form-row {
-			padding: 0.65rem 4rem;
+			padding-top: 0.65rem;
+			padding-bottom: 0.65rem;
 			align-items: center;
 		}
-
 		.contact-submit-row {
-			padding: 1rem 4rem 3rem 4rem;
+			padding-top: 1rem;
+			padding-bottom: 3rem;
 		}
-
 		.site-footer {
-			margin-top: 3rem;
-			padding: 2.25rem 4rem;
+			padding-top: 2.25rem;
+			padding-bottom: 2.25rem;
 		}
-
 		.footer-avatar {
 			width: 105px;
 			height: 105px;
 		}
-
 		.footer-info p,
 		.footer-link-item {
 			font-size: 16px;
 		}
-
 		.nav-pill-btn {
 			padding: 0.5rem 1.45rem;
 			font-size: 15px;
 		}
-
 		.nav-brand-btn {
-			padding: 0.5rem 1.4rem 0.5rem 3.75rem;
+			padding-left: 3.75rem;
 		}
-
 		.nav-avatar {
 			left: 0.55rem;
 			width: 44px;
 			height: 44px;
 		}
-
 		.nav-link-group {
 			gap: 1.15rem;
 		}
-	} /* END OF MEDIA FOR LG */
+	}
 
-	/* ADJUST CSS FOR BREAKPOINTS - CSS FOR MEDIUM SCREENS */
+	/* Tablet (MD) */
 	@media (min-width: 768px) and (max-width: 1023px) {
-		.site-navbar {
-			padding: calc(24px + 0.45rem) 2.25rem 0.45rem 2.25rem;
+		.page-section {
+			padding-left: 2.25rem;
+			padding-right: 2.25rem;
 		}
-
+		.site-navbar {
+			padding-top: 1.3rem;
+			padding-bottom: 0.45rem;
+		}
 		.about-hero-row {
-			padding: 3rem 2.25rem 2.25rem 2.25rem;
+			padding-top: 3rem;
+			padding-bottom: 2.25rem;
 			align-items: center;
 		}
-
-		.about-bio-text {
+		.about-bio-text,
+		.tool-stack-icons {
 			padding-left: 1.75rem;
+		}
+		.about-bio-text h1 {
+			font-size: 2.75rem;
+		}
+		.about-bio-text p {
 			font-size: 1rem;
 		}
-
 		.tool-stack-row {
-			padding: 1.25rem 2.25rem 2.5rem 2.25rem;
+			padding-top: 1.25rem;
+			padding-bottom: 2.5rem;
 			align-items: center;
 		}
-
 		.tool-stack-label,
-		.form-label-col {
+		.form-label-col,
+		.section-heading {
 			font-size: 0.9rem;
 		}
-
 		.section-heading-row {
-			padding: 2.5rem 2.25rem 1rem 2.25rem;
+			padding-top: 2.5rem;
+			padding-bottom: 1rem;
 		}
-
-		.section-heading {
-			font-size: 1.2rem;
-		}
-
 		.contact-form-row {
-			padding: 0.55rem 2.25rem;
+			padding-top: 0.55rem;
+			padding-bottom: 0.55rem;
 			align-items: center;
 		}
-
 		.contact-submit-row {
-			padding: 0.85rem 2.25rem 2.5rem 2.25rem;
+			padding-top: 0.85rem;
+			padding-bottom: 2.5rem;
 		}
-
 		.site-footer {
-			margin-top: 2.5rem;
-			padding: 1.85rem 2.25rem;
+			padding-top: 1.85rem;
+			padding-bottom: 1.85rem;
 		}
-
 		.footer-avatar {
 			width: 88px;
 			height: 88px;
 		}
-
 		.footer-info p,
 		.footer-link-item {
 			font-size: 15px;
 		}
-
 		.nav-pill-btn {
 			padding: 0.42rem 1.15rem;
 			font-size: 14px;
 		}
-
 		.nav-brand-btn {
-			padding: 0.42rem 1.15rem 0.42rem 3.3rem;
+			padding-left: 3.3rem;
 		}
-
 		.nav-avatar {
 			left: 0.45rem;
 			width: 40px;
 			height: 40px;
 		}
-
 		.nav-link-group {
 			gap: 0.75rem;
 		}
-	} /* END OF MEDIA FOR MD */
+	}
 
-	/* ADJUST CSS FOR BREAKPOINTS - CSS FOR SMALL SCREENS */
+	/* Mobile (SM) */
 	@media (max-width: 767px) {
+		.page-section {
+			padding-left: 1.25rem;
+			padding-right: 1.25rem;
+		}
 		.site-navbar {
-			padding: calc(24px + 0.4rem) 1.25rem 0.4rem 1.25rem;
+			padding-top: 1.25rem;
+			padding-bottom: 0.4rem;
 		}
-
 		.about-hero-row {
-			padding: 2.25rem 1.25rem 1.75rem 1.25rem;
+			padding-top: 2.25rem;
+			padding-bottom: 1.75rem;
 		}
-
 		.about-bio-text {
 			padding-top: 1.25rem;
+		}
+		.about-bio-text h1 {
+			font-size: 2.25rem;
+		}
+		.about-bio-text p {
 			font-size: 0.95rem;
 		}
-
 		.tool-stack-row {
-			padding: 1rem 1.25rem 2rem 1.25rem;
+			padding-top: 1rem;
+			padding-bottom: 2rem;
 		}
-
+		.tool-stack-label,
+		.form-label-col,
+		.section-heading {
+			font-size: 0.85rem;
+		}
 		.tool-stack-label {
 			padding-bottom: 0.75rem;
-			font-size: 0.85rem;
 		}
-
 		.form-label-col {
 			padding-bottom: 0.4rem;
-			font-size: 0.85rem;
 		}
-
 		.section-heading-row {
-			padding: 2rem 1.25rem 0.75rem 1.25rem;
+			padding-top: 2rem;
+			padding-bottom: 0.75rem;
 		}
-
-		.section-heading {
-			font-size: 1.1rem;
-		}
-
 		.contact-form-row {
-			padding: 0.5rem 1.25rem;
+			padding-top: 0.5rem;
+			padding-bottom: 0.5rem;
 		}
-
 		.contact-submit-row {
-			padding: 0.75rem 1.25rem 2rem 1.25rem;
+			padding-top: 0.75rem;
+			padding-bottom: 2rem;
 		}
-
 		.site-footer {
-			margin-top: 2rem;
-			padding: 1.5rem 1.25rem;
+			padding-top: 1.5rem;
+			padding-bottom: 1.5rem;
 		}
-
 		.footer-left {
 			gap: 1rem;
 			margin-bottom: 1rem;
 		}
-
 		.footer-avatar {
 			width: 70px;
 			height: 70px;
 		}
-
-		.footer-info p,
+		.site-footer p,
 		.footer-link-item {
 			font-size: 14px;
 		}
-
 		.nav-pill-btn {
 			padding: 0.38rem 0.95rem;
 			font-size: 13px;
 		}
-
 		.nav-brand-btn {
-			padding: 0.38rem 1rem 0.38rem 2.9rem;
+			padding-left: 2.9rem;
 		}
-
 		.nav-avatar {
 			left: 0.4rem;
 			width: 35px;
 			height: 35px;
 		}
-
 		.nav-link-group {
 			justify-content: flex-start;
 			gap: 0.45rem;
 			margin-top: 0.4rem;
 		}
-	} /* END OF MEDIA FOR SM */
-	</style>
-	
+	}
+</style>
 </head>
 
 <body>
-	<!-- MULTIPLE BREAKPOINTS -->
 	<!-- XS < 576,   SM >= 576,   MD >= 768,   LG >= 1024,   XL >= 1280,   2XL >= 1536 -->
-	<div class="container-fluid" id="">
-		<!-- STICKY AUTO-HIDE NAVBAR -->
-		<div class="row site-navbar align-items-center" id="mainNavbar">
-			<div class="col-12 col-md-4 border-0 py-0">
+	<div class="container-fluid">
+		<!-- Navigation -->
+		<div class="row page-section site-navbar align-items-center" id="mainNavbar">
+			<div class="col-sm-12 col-md-4 col-lg-4">
 				<button class="nav-pill-btn nav-brand-btn" onclick="window.location.href='FINAL_HOME.html'">
 					<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="nav-avatar">
 					<span>SOPHIA REEDER</span>
 				</button>
 			</div>
-			<div class="col-12 col-md-8 border-0 py-0 nav-link-group">
+			<div class="col-sm-12 col-md-8 col-lg-8 nav-link-group">
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_INTERACTIVE.html'">UI/UX</button>
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_ANIMATION.html'">ANIMATION</button>
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_ABOUT.html'">ABOUT</button>
 			</div>
 		</div>
 		
-		<div class="row about-hero-row" id="">
+		<!-- About Bio -->
+		<div class="row page-section about-hero-row">
 			<div class="col-sm-12 col-md-5 col-lg-4">
-				<img id="" src="final-images/about/me-img1.png" class="img-fluid" alt="me">
+				<img src="final-images/about/me-img1.png" class="img-fluid" alt="Sophia Reeder">
 			</div>
 			<div class="col-sm-12 col-md-7 col-lg-8 about-bio-text">
 				<h1>Hey there!</h1>
-				<p>Sophia Reeder earned her BA in Communication Technology and minors in Game Studies and Media Production &amp; Analysis from The Ohio State University in 2024. She has worked as an undergraduate research assistant for Chronos Laboratories, where she helped run participants through studies exploring the impacts of games. She was also the social media manager for Ohio State's Engineering Career Services, where she created educational and engaging online content.<br>
-				In her research, she hopes to bridge her background in communications with design through creating interactive experiences geared toward educating developers on responsible game design practices. She is also interested in exploring how motion capture can be used to aid STEM fields.<br>
-				Sophia can most frequently be found working in Sullivant Hall and the Motion Lab.
-				</p>
+				<p>Sophia Reeder earned her BA in Communication Technology and minors in Game Studies and Media Production &amp; Analysis from The Ohio State University in 2024. She has worked as an undergraduate research assistant for Chronos Laboratories, where she helped run participants through studies exploring the impacts of games. She was also the social media manager for Ohio State's Engineering Career Services, where she created educational and engaging online content.</p>
+				<p>In her research, she hopes to bridge her background in communications with design through creating interactive experiences geared toward educating developers on responsible game design practices. She is also interested in exploring how motion capture can be used to aid STEM fields.</p>
+				<p>Sophia can most frequently be found working in Sullivant Hall and the Motion Lab.</p>
 			</div>
 		</div>
 		
-		<div class="row tool-stack-row" id="">
-			<div class="col-sm-12 col-md-5 col-lg-4 tool-stack-label">TOOL STACK TITLE</div>
+		<!-- Tool Stack -->
+		<div class="row page-section tool-stack-row">
+			<div class="col-sm-12 col-md-5 col-lg-4 tool-stack-label">TOOL STACK</div>
 			<div class="col-sm-12 col-md-7 col-lg-8 tool-stack-icons">
-				<img id="" src="final-images/about/ae-img1.png" class="img-fluid" alt="After Effects">
-				<img id="" src="final-images/about/affinity-img1.png" class="img-fluid" alt="Affinity">
-				<img id="" src="final-images/about/figma-img1.png" class="img-fluid" alt="Figma">
-				<img id="" src="final-images/about/linear-img1.png" class="img-fluid" alt="Linear">
-				<img id="" src="final-images/about/mb-img1.png" class="img-fluid" alt="MotionBuilder">
-				<img id="" src="final-images/about/micro-img1.png" class="img-fluid" alt="Miro">
-				<img id="" src="final-images/about/pr-img1.png" class="img-fluid" alt="Premiere Pro">
-				<img id="" src="final-images/about/ps-img1.png" class="img-fluid" alt="Photoshop">
+				<img src="final-images/about/ae-img1.png" class="img-fluid" alt="After Effects">
+				<img src="final-images/about/affinity-img1.png" class="img-fluid" alt="Affinity">
+				<img src="final-images/about/figma-img1.png" class="img-fluid" alt="Figma">
+				<img src="final-images/about/linear-img1.png" class="img-fluid" alt="Linear">
+				<img src="final-images/about/mb-img1.png" class="img-fluid" alt="MotionBuilder">
+				<img src="final-images/about/micro-img1.png" class="img-fluid" alt="Miro">
+				<img src="final-images/about/pr-img1.png" class="img-fluid" alt="Premiere Pro">
+				<img src="final-images/about/ps-img1.png" class="img-fluid" alt="Photoshop">
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
-			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">CONTACT</div>
-		</div>
-		
-		<div class="row contact-form-row" id="">
-			<div class="col-sm-12 col-md-5 col-lg-4 form-label-col">NAME</div>
-			<div class="col-sm-12 col-md-7 col-lg-8">
-				<form id="" onsubmit="event.preventDefault(); imageLabel();">
-                	<div>
-                    	<input type="text" id="" class="form-control contact-input" placeholder="Ex: Sophia Reeder">
-                    </div>						
-                </form>
+		<!-- Contact Section -->
+		<div class="contact-section" id="contact">
+			<div class="row page-section section-heading-row">
+				<div class="col-sm-12 col-md-12 col-lg-12 section-heading">CONTACT</div>
 			</div>
-		</div>
-		
-		<div class="row contact-form-row" id="">
-			<div class="col-sm-12 col-md-5 col-lg-4 form-label-col">EMAIL</div>
-			<div class="col-sm-12 col-md-7 col-lg-8">
-				<form id="" onsubmit="event.preventDefault(); imageLabel();">
-                	<div>
-                    	<input type="text" id="" class="form-control contact-input" placeholder="Ex: sophia.reeder@gmail.com">
-                    </div>						
-                </form>
-			</div>
-		</div>
-		<div class="row contact-form-row" id="">
-			<div class="col-sm-12 col-md-5 col-lg-4"></div>
-			<div class="col-sm-12 col-md-7 col-lg-8">
-				<form id="" onsubmit="event.preventDefault(); imageLabel();">
-                	<div>
-                    	<input type="text" id="labelInput" class="form-control contact-input" placeholder="Type message here.">
-                    </div>						
-                </form>
-			</div>
-		</div>
-		
-		<div class="row contact-submit-row" id="">
-			<div class="col-sm-12 col-md-5 col-lg-4"></div>
-			<div class="col-sm-12 col-md-7 col-lg-8">
-				<button class="nav-pill-btn">SEND BUTTON</button>
-			</div>
+			
+			<form id="contactForm">
+				<div class="row page-section contact-form-row">
+					<div class="col-sm-12 col-md-5 col-lg-4 form-label-col">NAME</div>
+					<div class="col-sm-12 col-md-7 col-lg-8">
+						<input type="text" class="form-control contact-input" placeholder="Ex: Sophia Reeder">
+					</div>
+				</div>
+				
+				<div class="row page-section contact-form-row">
+					<div class="col-sm-12 col-md-5 col-lg-4 form-label-col">EMAIL</div>
+					<div class="col-sm-12 col-md-7 col-lg-8">
+						<input type="email" class="form-control contact-input" placeholder="Ex: sophia.reeder@gmail.com">
+					</div>
+				</div>
+
+				<div class="row page-section contact-form-row">
+					<div class="col-sm-12 col-md-5 col-lg-4 form-label-col">MESSAGE</div>
+					<div class="col-sm-12 col-md-7 col-lg-8">
+						<textarea rows="4" class="form-control contact-input" placeholder="Type message here."></textarea>
+					</div>
+				</div>
+				
+				<div class="row page-section contact-submit-row">
+					<div class="col-sm-12 col-md-5 col-lg-4"></div>
+					<div class="col-sm-12 col-md-7 col-lg-8">
+						<button type="submit" class="nav-pill-btn">Send</button>
+					</div>
+				</div>
+			</form>
 		</div>
 		
 		<!-- FOOTER -->
-		<div class="row site-footer align-items-center justify-content-between" id="">
-			<div class="col-12 col-md-8 border-0 py-0 footer-left">
+		<div class="row page-section site-footer align-items-center justify-content-between">
+			<div class="col-sm-12 col-md-8 col-lg-8 footer-left">
 				<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="footer-avatar">
 				<div class="footer-info">
 					<p class="footer-brand-line">SOPHIA REEDER &nbsp;|&nbsp; <em>sophia.reeder@gmail.com</em></p>
 					<p class="footer-copy">@2026</p>
 				</div>
 			</div>
-			<div class="col-12 col-md-auto border-0 py-0 footer-links">
-				<!-- Contact Link -->
-				<a href="mailto:sophia.reeder@gmail.com" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<rect x="2" y="4" width="20" height="16" rx="2"></rect>
-						<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-					</svg>
-					<span>Contact</span>
-				</a>
-				<!-- LinkedIn Link (Replace # with your LinkedIn URL) -->
-				<a href="#" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
-					</svg>
-					<span>LinkedIn</span>
-				</a>
-				<!-- YouTube Link (Replace # with your YouTube URL) -->
-				<a href="#" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-					</svg>
-					<span>YouTube</span>
-				</a>
-				<!-- CV Link (Replace # with path to your CV PDF) -->
-				<a href="#" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-						<polyline points="14 2 14 8 20 8"></polyline>
-					</svg>
-					<span>CV</span>
-				</a>
+			<div class="col-sm-12 col-md-4 col-lg-4 d-flex justify-content-md-end footer-links-wrap">
+				<div class="footer-links">
+					<a href="FINAL_ABOUT.html#contact" class="footer-link-item">
+						<img src="final-images/mailIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>Contact</span>
+					</a>
+					<a href="https://www.linkedin.com/in/sophia-reeder-38414a1b7/" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/inIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>LinkedIn</span>
+					</a>
+					<a href="https://www.youtube.com/@sophfeia" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/tubeIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>YouTube</span>
+					</a>
+					<a href="Sophia%20Reeder%20CV%20copy.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/cvIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>CV</span>
+					</a>
+				</div>
 			</div>
 		</div>
 	</div>
 
-	<!-- STICKY HIDE-ON-SCROLL SCRIPT -->
 	<script>
-		let lastScrollTop = 0;
-		const navbar = document.getElementById("mainNavbar");
+		const contactForm = document.getElementById('contactForm');
 
-		window.addEventListener("scroll", function () {
-			let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-			if (currentScroll > lastScrollTop && currentScroll > 80) {
-				navbar.classList.add("nav-hidden");
-			} else {
-				navbar.classList.remove("nav-hidden");
-			}
-
-			lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-		});
+		contactForm.onsubmit = function (event) {
+			event.preventDefault();
+			alert('Message sent!');
+			contactForm.reset();
+		};
 	</script>
 </body>
 </html>

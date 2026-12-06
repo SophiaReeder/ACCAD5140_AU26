@@ -1,93 +1,213 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="Keywords" content="HTML, CSS, JavaScript, Image Resizer, Labeler">
-    <meta name="Description" content="Exercise 3 - JavaScript Application">
+    <meta name="Keywords" content="Sophia Reeder, UI/UX Designer, Animator, Portfolio, Interactive Media">
+    <meta name="Description" content="Portfolio of Sophia Reeder — Game and Animation Work.">
     <meta name="author" content="Sophia Reeder">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>Sophia Reeder Portfolio Game &amp; Animation Work</title>
+    <title>Sophia Reeder Portfolio Animation Work</title>
 
-    <!-- GOOGLE FONTS: PLUS JAKARTA SANS -->
+    <!-- Cool fonts I'm using -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
-    <!-- BOOTSTRAP & CSS REFERENCES -->
+    <!-- Bootstrap & CSS -->
     <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/grid.css">
-    <link rel="stylesheet" href="css/Class3_firstCSSPage.css">
-    <script src="js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/bootstrap.bundle.min.js"></script>
 	
-	<style>
-	/* CSS HERE */
-	/* 5.3 BOOTSTRAP VERSION */
-	[class^="col-"], [class*=" col-"] {
-		padding-top: 0;
-		padding-bottom: 0;
-		border: 1px solid rgba(86, 61, 124, 0.2);
-	} /* END OF CLASS */
-
-	/* DEFAULT FONT FAMILY & BASE SIZE */
-	html {
-		font-size: 16px;
-	}
-
+<style>
+	/* CSS STARTS HERE */
 	body {
-		font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-family: 'Plus Jakarta Sans', sans-serif;
 		font-weight: 400;
 		line-height: 1.65;
-		letter-spacing: 0.01em;
 		color: #193b54;
 	}
 
-	/* TYPOGRAPHY HIERARCHY */
+	/* Blue background */
+	.site-navbar,
+	.site-footer {
+		background-color: #193b54;
+	}
+
+	/* Paragraph text */
+	.project-meta-row p,
+	.card-body p,
+	.footer-info p,
+	.footer-link-item {
+		font-weight: 300;
+	}
+
+	/* Section heading with line */
 	.section-heading {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+	}
+
+	.section-heading::after {
+		content: "";
+		flex: 1;
+		height: 1.5px;
+		background-color: #c3ccd6;
+	}
+
+	/* Project titles */
+	.project-title {
 		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: #193b54;
+		letter-spacing: 0.05em;
+		line-height: 1.25;
+		margin-bottom: 0.75rem;
+		text-align: center;
 	}
 
 	.project-meta-row p,
 	.card-body p {
-		font-weight: 300;
 		line-height: 1.7;
 		margin-top: 0.85rem;
 		margin-bottom: 1.5rem;
 	}
 
-	.card-body {
-		padding: 1.5rem 1.75rem 1.75rem 1.75rem;
+	/* Media sizes */
+	.thumb,
+	.showcase-video-stage video,
+	.video-hover-preview,
+	.card-body img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		display: block;
+	}
+
+	/* Thumbnail images */
+	.thumb {
+		height: 100%;
+		cursor: pointer;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.thumb:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 16px rgba(25, 59, 84, 0.2);
+	}
+
+	/* Video and hover overlay container */
+	.showcase-video-stage {
+		position: relative;
+		width: 100%;
+		max-width: 880px;
+		margin: 0 auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	.showcase-video-stage video {
+		height: 100%;
+	}
+
+	.video-hover-preview {
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 100%;
+		z-index: 2;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s ease;
+	}
+
+	.video-hover-preview.is-visible {
+		opacity: 1;
+	}
+
+	/* Project Cards */
+	.two-col-projects-row .card-body {
+		background-color: #E6EDF6;
+		height: 100%;
+		padding: 1.5rem 1.75rem 1.75rem;
 	}
 
 	.card-body img {
 		margin-bottom: 1rem;
 	}
 
-	/* Prevents mouse clicks/drags on the hero carousel */
-	#heroCarousel {
-		pointer-events: none;
-		user-select: none;
+	/* See Interactive Work Section */
+	.cross-link-section {
+		background-color: #D0D9E8;
+		margin-left: -0.75rem;
+		margin-right: -0.75rem;
 	}
 
-	/* STICKY AUTO-HIDE NAVBAR BASE CSS */
-	.site-navbar {
-		position: sticky;
-		top: 0;
-		z-index: 1030;
-		background-color: #193b54;
-		transition: transform 0.35s ease;
+	.cross-link-row img {
+		width: 100%;
+		display: block;
 	}
 
-	.site-navbar.nav-hidden {
-		transform: translateY(-100%);
+	/* Navigation */
+
+	.nav-pill-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #00668A;
+		color: #ffffff;
+		border: none;
+		border-radius: 999px;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+		transition: background-color 0.2s ease, transform 0.2s ease;
+		cursor: pointer;
 	}
 
-	/* FOOTER BASE CSS */
+	.nav-pill-btn:hover {
+		background-color: #007aa6;
+		transform: translateY(-1px);
+	}
+
+	.nav-brand-btn {
+		position: relative;
+	}
+
+	.nav-avatar {
+		position: absolute;
+		bottom: 0;
+		object-fit: contain;
+	}
+
+	.nav-link-group {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		flex-wrap: wrap;
+	}
+
+	/* Tags */
+	.tag-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		margin: 0.65rem 0;
+	}
+
+	.work-tag {
+		background-color: #ffffff;
+		color: #BC8CC3;
+		border: 1.5px solid #BC8CC3;
+		border-radius: 999px;
+		padding: 0.32rem 1.05rem;
+		font-size: 0.85rem;
+	}
+
+	/* Footer */
 	.site-footer {
-		background-color: #193b54;
 		color: #ffffff;
 	}
 
@@ -103,23 +223,16 @@
 
 	.footer-info p {
 		margin: 0;
-		font-weight: 300;
-		line-height: 1.55;
-	}
-
-	.footer-brand-line {
-		letter-spacing: 0.05em;
 	}
 
 	.footer-copy {
-		margin-top: 0.45rem !important;
+		margin-top: 0.45rem;
 		opacity: 0.9;
 	}
 
 	.footer-links {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
 		gap: 0.6rem;
 	}
 
@@ -128,11 +241,9 @@
 		align-items: center;
 		gap: 0.65rem;
 		color: #ffffff;
-		font-weight: 300;
-		letter-spacing: 0.02em;
 		text-decoration: underline;
 		text-underline-offset: 4px;
-		transition: opacity 0.2s ease, transform 0.2s ease;
+		transition: color 0.2s ease, transform 0.2s ease;
 	}
 
 	.footer-link-item:hover {
@@ -143,582 +254,497 @@
 	.footer-icon {
 		width: 16px;
 		height: 16px;
-		flex-shrink: 0;
-	}
-
-	/* UNIFIED PILL BUTTON BASE CSS */
-	.nav-pill-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		background-color: #3b617d;
-		color: #ffffff;
-		border: none;
-		border-radius: 999px;
-		font-family: 'Plus Jakarta Sans', sans-serif;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		line-height: 1;
-		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-		transition: background-color 0.2s ease, transform 0.2s ease;
-		cursor: pointer;
-	}
-
-	.nav-pill-btn:hover {
-		background-color: #497494;
-		transform: translateY(-1px);
-	}
-
-	/* SEE MORE BUTTON VARIANT */
-	.btn-see-more {
-		background-color: #9D769C;
-	}
-
-	.btn-see-more:hover {
-		background-color: #845e83;
-	}
-
-	.nav-brand-btn {
-		position: relative;
-		overflow: visible;
-	}
-
-	.nav-avatar {
-		position: absolute;
-		bottom: 0;
 		object-fit: contain;
-		object-position: bottom;
-		border-radius: 4px;
 	}
 
-	.nav-link-group {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		flex-wrap: wrap;
-	}
-
-	/* NON-INTERACTABLE PILL LABELS */
-	.tag-group {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.55rem;
-		margin-top: 0.65rem;
-		margin-bottom: 0.65rem;
-	}
-
-	.work-tag {
-		display: inline-block;
-		background-color: #c3ccd6;
-		color: #1d3c4e;
-		border: 1.5px solid #1d3c4e;
-		border-radius: 999px;
-		padding: 0.32rem 1.05rem;
-		font-size: 0.85rem;
-		font-weight: 400;
-		letter-spacing: 0.02em;
-		line-height: 1.2;
-		pointer-events: none;
-		user-select: none;
-	}
-
-	/* MOST CSS SHOULD BE WITHIN A MEDIA QUERY */
-	/* ADJUST CSS FOR BREAKPOINTS - CSS FOR LARGE SCREENS */
-	@media (min-width: 1024px) and (max-width: 2560px) {
+	/* Desktop (LG) */
+	@media (min-width: 1024px) {
+		.page-section {
+			padding-left: 4rem;
+			padding-right: 4rem;
+		}
 		.site-navbar {
-			padding: calc(24px + 0.55rem) 4rem 0.55rem 4rem;
+			padding-top: 1.4rem;
+			padding-bottom: 0.55rem;
 		}
-
 		.section-heading-row {
-			padding: 4rem 4rem 1.25rem 4rem;
+			padding-top: 4rem;
+			padding-bottom: 1.25rem;
 		}
-
 		.section-heading {
-			font-size: 1.35rem;
+			font-size: 0.95rem;
 		}
-
+		.project-title-row {
+			padding-top: 2.5rem;
+			padding-bottom: 0.75rem;
+		}
+		.project-title {
+			font-size: 1.75rem;
+		}
 		.showcase-media-row {
-			padding: 0.5rem 4rem 1.25rem 4rem;
-			align-items: center;
+			padding-top: 0.5rem;
+			padding-bottom: 1.25rem;
 		}
-
 		.project-meta-row {
-			padding: 0.75rem 4rem 2.75rem 4rem;
+			padding-top: 0.75rem;
+			padding-bottom: 2.75rem;
 		}
-
 		.project-meta-row p,
 		.card-body p {
 			font-size: 1.05rem;
 		}
-
 		.two-col-projects-row {
-			padding: 0.5rem 4rem 2.75rem 4rem;
+			padding-top: 0.5rem;
+			padding-bottom: 2.75rem;
 		}
-
+		.cross-link-section {
+			margin-top: 2rem;
+		}
 		.cross-link-row {
-			padding: 0.5rem 4rem 3rem 4rem;
+			padding-top: 0.5rem;
+			padding-bottom: 3rem;
 			align-items: center;
 		}
-
 		.site-footer {
-			margin-top: 3rem;
-			padding: 2.25rem 4rem;
+			padding-top: 2.25rem;
+			padding-bottom: 2.25rem;
 		}
-
 		.footer-avatar {
 			width: 105px;
 			height: 105px;
 		}
-
 		.footer-info p,
 		.footer-link-item {
 			font-size: 16px;
 		}
-
 		.nav-pill-btn {
 			padding: 0.5rem 1.45rem;
 			font-size: 15px;
 		}
-
 		.nav-brand-btn {
-			padding: 0.5rem 1.4rem 0.5rem 3.75rem;
+			padding-left: 3.75rem;
 		}
-
 		.nav-avatar {
 			left: 0.55rem;
 			width: 44px;
 			height: 44px;
 		}
-
 		.nav-link-group {
 			gap: 1.15rem;
 		}
-	} /* END OF MEDIA FOR LG */
+	}
 
-	/* ADJUST CSS FOR BREAKPOINTS - CSS FOR MEDIUM SCREENS */
+	/* Tablet (MD) */
 	@media (min-width: 768px) and (max-width: 1023px) {
+		.page-section {
+			padding-left: 2.25rem;
+			padding-right: 2.25rem;
+		}
 		.site-navbar {
-			padding: calc(24px + 0.45rem) 2.25rem 0.45rem 2.25rem;
+			padding-top: 1.3rem;
+			padding-bottom: 0.45rem;
 		}
-
 		.section-heading-row {
-			padding: 3rem 2.25rem 1rem 2.25rem;
+			padding-top: 3rem;
+			padding-bottom: 1rem;
 		}
-
 		.section-heading {
-			font-size: 1.2rem;
+			font-size: 0.9rem;
 		}
-
-		.showcase-media-row {
-			padding: 0.5rem 2.25rem 1rem 2.25rem;
+		.project-title-row {
+			padding-top: 2rem;
+			padding-bottom: 0.65rem;
 		}
-
+		.project-title {
+			font-size: 1.5rem;
+		}
+		.showcase-media-row,
+		.two-col-projects-row {
+			padding-top: 0.5rem;
+			padding-bottom: 1.5rem;
+		}
 		.project-meta-row {
-			padding: 0.5rem 2.25rem 2.25rem 2.25rem;
+			padding-top: 0.5rem;
+			padding-bottom: 2.25rem;
 		}
-
 		.project-meta-row p,
 		.card-body p {
 			font-size: 1rem;
 		}
-
-		.two-col-projects-row {
-			padding: 0.5rem 2.25rem 2.25rem 2.25rem;
+		.cross-link-section {
+			margin-top: 1.5rem;
 		}
-
 		.cross-link-row {
-			padding: 0.5rem 2.25rem 2.5rem 2.25rem;
+			padding-top: 0.5rem;
+			padding-bottom: 2.5rem;
 			align-items: center;
 		}
-
 		.site-footer {
-			margin-top: 2.5rem;
-			padding: 1.85rem 2.25rem;
+			padding-top: 1.85rem;
+			padding-bottom: 1.85rem;
 		}
-
 		.footer-avatar {
 			width: 88px;
 			height: 88px;
 		}
-
 		.footer-info p,
 		.footer-link-item {
 			font-size: 15px;
 		}
-
 		.nav-pill-btn {
 			padding: 0.42rem 1.15rem;
 			font-size: 14px;
 		}
-
 		.nav-brand-btn {
-			padding: 0.42rem 1.15rem 0.42rem 3.3rem;
+			padding-left: 3.3rem;
 		}
-
 		.nav-avatar {
 			left: 0.45rem;
 			width: 40px;
 			height: 40px;
 		}
-
 		.nav-link-group {
 			gap: 0.75rem;
 		}
-	} /* END OF MEDIA FOR MD */
+	}
 
-	/* ADJUST CSS FOR BREAKPOINTS - CSS FOR SMALL SCREENS */
+	/* Mobile (SM) */
 	@media (max-width: 767px) {
+		.page-section {
+			padding-left: 1.25rem;
+			padding-right: 1.25rem;
+		}
 		.site-navbar {
-			padding: calc(24px + 0.4rem) 1.25rem 0.4rem 1.25rem;
+			padding-top: 1.25rem;
+			padding-bottom: 0.4rem;
 		}
-
 		.section-heading-row {
-			padding: 2.25rem 1.25rem 0.75rem 1.25rem;
+			padding-top: 2.25rem;
+			padding-bottom: 0.75rem;
 		}
-
 		.section-heading {
-			font-size: 1.1rem;
+			font-size: 0.85rem;
 		}
-
+		.project-title-row {
+			padding-top: 1.5rem;
+			padding-bottom: 0.5rem;
+		}
+		.project-title {
+			font-size: 1.35rem;
+		}
 		.showcase-media-row {
-			padding: 0.4rem 1.25rem 0.85rem 1.25rem;
+			padding-top: 0.4rem;
+			padding-bottom: 0.85rem;
 		}
-
-		.project-meta-row {
-			padding: 0.4rem 1.25rem 1.75rem 1.25rem;
+		.project-meta-row,
+		.two-col-projects-row {
+			padding-top: 0.4rem;
+			padding-bottom: 1.75rem;
 		}
-
 		.project-meta-row p,
 		.card-body p {
 			font-size: 0.95rem;
 		}
-
-		.two-col-projects-row {
-			padding: 0.4rem 1.25rem 1.75rem 1.25rem;
+		.cross-link-section {
+			margin-top: 1rem;
 		}
-
 		.cross-link-row {
-			padding: 0.4rem 1.25rem 2rem 1.25rem;
+			padding-top: 0.4rem;
+			padding-bottom: 2rem;
 		}
-
 		.cross-link-btn-col {
 			padding-top: 1.25rem;
 		}
-
 		.site-footer {
-			margin-top: 2rem;
-			padding: 1.5rem 1.25rem;
+			padding-top: 1.5rem;
+			padding-bottom: 1.5rem;
 		}
-
 		.footer-left {
 			gap: 1rem;
 			margin-bottom: 1rem;
 		}
-
 		.footer-avatar {
 			width: 70px;
 			height: 70px;
 		}
-
-		.footer-info p,
+		.site-footer p,
 		.footer-link-item {
 			font-size: 14px;
 		}
-
 		.nav-pill-btn {
 			padding: 0.38rem 0.95rem;
 			font-size: 13px;
 		}
-
 		.nav-brand-btn {
-			padding: 0.38rem 1rem 0.38rem 2.9rem;
+			padding-left: 2.9rem;
 		}
-
 		.nav-avatar {
 			left: 0.4rem;
 			width: 35px;
 			height: 35px;
 		}
-
 		.nav-link-group {
 			justify-content: flex-start;
 			gap: 0.45rem;
 			margin-top: 0.4rem;
 		}
-	} /* END OF MEDIA FOR SM */
-	</style>
-	
+	}
+</style>
 </head>
 
 <body>
-	<!-- MULTIPLE BREAKPOINTS -->
 	<!-- XS < 576,   SM >= 576,   MD >= 768,   LG >= 1024,   XL >= 1280,   2XL >= 1536 -->
-	<div class="container-fluid" id="">
-		<!-- STICKY AUTO-HIDE NAVBAR -->
-		<div class="row site-navbar align-items-center" id="mainNavbar">
-			<div class="col-12 col-md-4 border-0 py-0">
+	<div class="container-fluid">
+		<!-- Navigation -->
+		<div class="row page-section site-navbar align-items-center" id="mainNavbar">
+			<div class="col-sm-12 col-md-4 col-lg-4">
 				<button class="nav-pill-btn nav-brand-btn" onclick="window.location.href='FINAL_HOME.html'">
 					<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="nav-avatar">
 					<span>SOPHIA REEDER</span>
 				</button>
 			</div>
-			<div class="col-12 col-md-8 border-0 py-0 nav-link-group">
+			<div class="col-sm-12 col-md-8 col-lg-8 nav-link-group">
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_INTERACTIVE.html'">UI/UX</button>
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_ANIMATION.html'">ANIMATION</button>
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_ABOUT.html'">ABOUT</button>
 			</div>
 		</div>
+
+		<!-- Animation Header -->
+		<div class="row page-section section-heading-row">
+			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">ANIMATION</div>
+		</div>
 		
-		<!-- AUTO-PLAYING HERO CAROUSEL (SLIDE TRANSITION, NO USER CONTROLS) -->
-		<div class="row" id="">
-			<div class="col-sm-12">
-				<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="false" data-bs-touch="false" data-bs-keyboard="false">
-					<div class="carousel-inner">
-						<!-- Slide 1 (must have 'active') -->
-						<div class="carousel-item active">
-							<img src="final-images/arro-img1.png" class="d-block w-100" alt="Arro Animation Hero Slide 1">
-						</div>
-						<!-- Slide 2 -->
-						<div class="carousel-item">
-							<img src="final-images/roam-img1.png" class="d-block w-100" alt="Room to Roam Hero Slide 2">
-						</div>
-						<!-- Slide 3 -->
-						<div class="carousel-item">
-							<img src="final-images/beware-img1.png" class="d-block w-100" alt="Beware of Bevis Hero Slide 3">
-						</div>
-					</div>
-				</div>
+		<!-- Arro -->
+		<div class="row page-section project-title-row">
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<h2 class="project-title">ARRO</h2>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
-			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">ARRO</div>
-		</div>
-		
-		<div class="row showcase-media-row g-4" id="">
-			<!-- Left Half: Video -->
-			<div class="col-sm-12 col-md-12 col-lg-6">
-				<video class="img-fluid w-100" controls poster="final-images/arro-img1.png"><source src="final-vid/arro, Sophia Reeder.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+		<div class="row page-section showcase-media-row g-4">
+			<!-- Video -->
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<div class="showcase-video-stage">
+					<video loop muted playsinline controls preload="metadata" poster="final-images/arro-img1.png"><source src="final-vid/arro, Sophia Reeder.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+					<img src=".." alt="" class="video-hover-preview">
+				</div>
 			</div>
 	
-			<!-- Right Half: Nested 2x2 Image Grid -->
-			<div class="col-sm-12 col-md-12 col-lg-6">
-				<div class="row g-3">
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/arro-ex-img1.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/arro-ex-img2.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/arro-ex-img3.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/arro-ex-img4.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-				</div>
+			<!-- 4 hover images -->
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/arro-ex-img1.png" alt="Arro image 1">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/arro-ex-img2.png" alt="Arro image 2">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/arro-ex-img3.png" alt="Arro image 3">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/arro-ex-img4.png" alt="Arro image 4">
 			</div>
 		</div>
 		
-		<div class="row project-meta-row" id="">
+		<div class="row page-section project-meta-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="tag-group">
 					<span class="work-tag">2D</span>
 					<span class="work-tag">Short</span>
 					<span class="work-tag">Experimental</span>
 				</div>
-				<p>Paragraph here</p>
+				<p>Arro won best animation at the Mad Royal Film Festival. It explores the internal battle that ensues while trying to accept your true self and the first stages of acceptance, even in the face of uncertainty.</p>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
-			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">ROOM TO ROAM</div>
+		<!-- Room to Roam -->
+		<div class="row page-section project-title-row">
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<h2 class="project-title">ROOM TO ROAM</h2>
+			</div>
 		</div>
 		
-		<div class="row showcase-media-row g-4" id="">
-			<!-- Left Half: Video -->
-			<div class="col-sm-12 col-md-12 col-lg-6">
-				<video class="img-fluid w-100" controls poster="final-images/roam-img1.png"><source src="final-vid/Room to Roam - Sophia Reeder, 2023 Animated Short.mp4" type="video/mp4">Your browser does not support the video tag.</video>
-			</div>
-	
-			<!-- Right Half: Nested 2x2 Image Grid -->
-			<div class="col-sm-12 col-md-12 col-lg-6">
-				<div class="row g-3">
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/roam-ex-img1.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/roam-ex-img2.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/roam-ex-img3.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/roam-ex-img4.png" class="img-fluid" alt="Hero homepage image">
-					</div>
+		<div class="row page-section showcase-media-row g-4">
+			<!-- Video -->
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<div class="showcase-video-stage">
+					<video class="lazy-vid" loop muted playsinline controls preload="none" poster="final-images/roam-img1.png"><source src="final-vid/Room to Roam - Sophia Reeder, 2023 Animated Short.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+					<img src="..." alt="" class="video-hover-preview">
 				</div>
 			</div>
+	
+			<!-- 4 hover images -->
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/roam-ex-img1.png" alt="Room to Roam image 1">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/roam-ex-img2.png" alt="Room to Roam image 2">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/roam-ex-img3.png" alt="Room to Roam image 3">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/roam-ex-img4.png" alt="Room to Roam image 4">
+			</div>
 		</div>
 		
-		<div class="row project-meta-row" id="">
+		<div class="row page-section project-meta-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="tag-group">
 					<span class="work-tag">2D</span>
 					<span class="work-tag">Colorful</span>
 					<span class="work-tag">Comedy</span>
 				</div>
-				<p>Paragraph here</p>
+				<p>Room to Roam follows the player character of a game who can't seem to defeat the final boss. The two form an unlikely bond through combat. This animation was selected to play at the Columbus Museum of Art for OUAB's 2024 Night at the Museum.</p>
+			</div>
+		</div>
+
+		<!-- Beware of Bevis Storyboards -->
+		<div class="row page-section project-title-row">
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<h2 class="project-title">BEWARE OF BEVIS STORYBOARDS</h2>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
-			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">BEWARE OF BEVIS STORYBOARDS</div>
-		</div>
-		
-		<div class="row showcase-media-row g-4" id="">
-			<!-- Left Half: Video -->
-			<div class="col-sm-12 col-md-12 col-lg-6">
-				<video class="img-fluid w-100" controls poster="final-images/beware-img1.png"><source src="final-vid/Beware of Bevis Storyboard Comparison - Sophia Reeder, 2022 Storyboards.mp4" type="video/mp4">Your browser does not support the video tag.</video>
-			</div>
-	
-			<!-- Right Half: Nested 2x2 Image Grid -->
-			<div class="col-sm-12 col-md-12 col-lg-6">
-				<div class="row g-3">
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/beware-ex-img1.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/beware-ex-img2.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/beware-ex-img3.png" class="img-fluid" alt="Hero homepage image">
-					</div>
-					<div class="col-sm-12 col-md-6 col-lg-6">
-						<img id="" src="final-images/animation/beware-ex-img4.png" class="img-fluid" alt="Hero homepage image">
-					</div>
+		<div class="row page-section showcase-media-row g-4">
+			<!-- Video -->
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<div class="showcase-video-stage">
+					<video class="lazy-vid" loop muted playsinline controls preload="none" poster="final-images/beware-img1.png"><source src="final-vid/Beware of Bevis Storyboard Comparison - Sophia Reeder, 2022 Storyboards.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+					<img src="..." alt="" class="video-hover-preview">
 				</div>
 			</div>
+	
+			<!-- 4 hover images -->
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/beware-ex-img1.png" alt="Beware of Bevis image 1">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/beware-ex-img2.png" alt="Beware of Bevis image 2">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/beware-ex-img3.png" alt="Beware of Bevis image 3">
+			</div>
+			<div class="col-sm-12 col-md-6 col-lg-3">
+				<img class="thumb" src="final-images/animation/beware-ex-img4.png" alt="Beware of Bevis image 4">
+			</div>
 		</div>
 		
-		<div class="row project-meta-row" id="">
+		<div class="row page-section project-meta-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="tag-group">
 					<span class="work-tag">Storyboards</span>
 					<span class="work-tag">Animatic</span>
 					<span class="work-tag">Spooky</span>
 				</div>
-				<p>Paragraph here</p>
+				<p>Beware of Bevis was completed in three weeks as part of Mad Royal Film Society's annual "Three Weeks of Terror" challenge. The original storyboards were created while location scouting and casting were being determined. The side-by-side comparison showcases what aspects changed during production.</p>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row g-4" id="">
-			<div class="col-sm-12 col-md-6 col-lg-6 section-heading">CATCH ME IF YOU CAN</div>
-			<div class="col-sm-12 col-md-6 col-lg-6 section-heading">UNINTERUPPTED</div>
-		</div>
-		
-		<div class="row two-col-projects-row g-4" id="">
+		<!-- Smaller cards -->
+		<div class="row page-section two-col-projects-row g-4">
 			<div class="col-sm-12 col-md-6 col-lg-6">
-				<div id="" class="card-body">
-					<img id="" src="final-images/animation/catch-ex-img1.png" class="img-fluid" alt="Comcast 1 image">
+				<div class="card-body">
+					<h2 class="project-title">CATCH ME IF YOU CAN</h2>
+					<img src="final-images/animation/catch-ex-img1.png" class="img-fluid" loading="lazy" alt="Catch Me If You Can">
 					<div class="tag-group">
 						<span class="work-tag">3D</span>
 						<span class="work-tag">Short</span>
 						<span class="work-tag">Mocap</span>
 					</div>
-					<p>Extra Words</p>
-					<button class="nav-pill-btn btn-see-more">See More</button>
-					<div id=""></div>
+					<p>Catch Me if You Can is a mixed-media piece created with a combination of motion capture and 2D animation. It attempts to capture the magic and whimsy found in small moments.</p>
+					<button class="nav-pill-btn">See More</button>
 				</div>
 			</div>
 			<div class="col-sm-12 col-md-6 col-lg-6">
-				<div id="" class="card-body">
-					<img id="" src="final-images/animation/uninter-ex-img4.png" class="img-fluid" alt="Comcast 1 image">
+				<div class="card-body">
+					<h2 class="project-title">UNINTERRUPTED</h2>
+					<img src="final-images/animation/uninter-ex-img4.png" class="img-fluid" loading="lazy" alt="Uninterrupted">
 					<div class="tag-group">
 						<span class="work-tag">2D</span>
 						<span class="work-tag">Animatic</span>
 						<span class="work-tag">Preproduction</span>
 					</div>
-					<p>Extra Words</p>
-					<button class="nav-pill-btn btn-see-more">See More</button>
-					<div id=""></div>
+					<p>Uninterrupted is an animatic made for everyone who hates Microsoft Teams notifications and feels stuck in their current stage of life.</p>
+					<button class="nav-pill-btn">See More</button>
 				</div>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
-			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">SEE INTERACTIVE WORK</div>
-		</div>
-		
-		<div class="row cross-link-row g-4" id="">
-			<div class="col-sm-12 col-md-9 col-lg-10">
-				<img id="" src="final-images/animation/UI-splash.png" class="img-fluid" alt="Comcast 1 image">
+		<!-- SEE INTERACTIVE WORK SECTION -->
+		<div class="cross-link-section">
+			<div class="row page-section project-title-row">
+				<div class="col-sm-12 col-md-12 col-lg-12">
+					<h2 class="project-title">SEE INTERACTIVE WORK</h2>
+				</div>
 			</div>
-			<div class="col-sm-12 col-md-3 col-lg-2 cross-link-btn-col">
-				<button class="nav-pill-btn" onclick="window.location.href='FINAL_INTERACTIVE.html'">SEE UI WORK</button>
+			
+			<div class="row page-section cross-link-row g-4">
+				<div class="col-sm-12 col-md-9 col-lg-10">
+					<img src="final-images/animation/UI-splash.png" loading="lazy" alt="See Interactive Work">
+				</div>
+				<div class="col-sm-12 col-md-3 col-lg-2 cross-link-btn-col">
+					<button class="nav-pill-btn" onclick="window.location.href='FINAL_INTERACTIVE.html'">SEE UI WORK</button>
+				</div>
 			</div>
 		</div>
 		
 		<!-- FOOTER -->
-		<div class="row site-footer align-items-center justify-content-between" id="">
-			<div class="col-12 col-md-8 border-0 py-0 footer-left">
+		<div class="row page-section site-footer align-items-center justify-content-between">
+			<div class="col-sm-12 col-md-8 col-lg-8 footer-left">
 				<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="footer-avatar">
 				<div class="footer-info">
 					<p class="footer-brand-line">SOPHIA REEDER &nbsp;|&nbsp; <em>sophia.reeder@gmail.com</em></p>
 					<p class="footer-copy">@2026</p>
 				</div>
 			</div>
-			<div class="col-12 col-md-auto border-0 py-0 footer-links">
-				<!-- Contact Link -->
-				<a href="mailto:sophia.reeder@gmail.com" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<rect x="2" y="4" width="20" height="16" rx="2"></rect>
-						<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-					</svg>
-					<span>Contact</span>
-				</a>
-				<!-- LinkedIn Link (Replace # with your LinkedIn URL) -->
-				<a href="#" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
-					</svg>
-					<span>LinkedIn</span>
-				</a>
-				<!-- YouTube Link (Replace # with your YouTube URL) -->
-				<a href="#" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-					</svg>
-					<span>YouTube</span>
-				</a>
-				<!-- CV Link (Replace # with path to your CV PDF) -->
-				<a href="#" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-						<polyline points="14 2 14 8 20 8"></polyline>
-					</svg>
-					<span>CV</span>
-				</a>
+			<div class="col-sm-12 col-md-4 col-lg-4 d-flex justify-content-md-end footer-links-wrap">
+				<div class="footer-links">
+					<a href="FINAL_ABOUT.html#contact" class="footer-link-item">
+						<img src="final-images/mailIcon.png" alt="" class="footer-icon">
+						<span>Contact</span>
+					</a>
+					<a href="https://www.linkedin.com/in/sophia-reeder-38414a1b7/" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/inIcon.png" alt="" class="footer-icon">
+						<span>LinkedIn</span>
+					</a>
+					<a href="https://www.youtube.com/@sophfeia" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/tubeIcon.png" alt="" class="footer-icon">
+						<span>YouTube</span>
+					</a>
+					<a href="Sophia%20Reeder%20CV%20copy.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/cvIcon.png" alt="" class="footer-icon">
+						<span>CV</span>
+					</a>
+				</div>
 			</div>
 		</div>
 	</div>
 
-	<!-- STICKY HIDE-ON-SCROLL SCRIPT -->
 	<script>
-		let lastScrollTop = 0;
-		const navbar = document.getElementById("mainNavbar");
+		// Find all the thumbnail images
+		const thumbs = document.querySelectorAll('.thumb');
 
-		window.addEventListener("scroll", function () {
-			let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+		// Loop through thumbnails
+		for (let i = 0; i < thumbs.length; i++) {
+			const thumb = thumbs[i];
 
-			if (currentScroll > lastScrollTop && currentScroll > 80) {
-				navbar.classList.add("nav-hidden");
-			} else {
-				navbar.classList.remove("nav-hidden");
-			}
+			// Find the matching preview overlay inside the same project row
+			const row = thumb.closest('.showcase-media-row');
+			const preview = row.querySelector('.video-hover-preview');
 
-			lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-		});
+			// Show image over video on mouse enter
+			thumb.onmouseenter = function () {
+				preview.src = thumb.src;
+				preview.classList.add('is-visible');
+			};
+
+			// Hide image when mouse leaves
+			thumb.onmouseleave = function () {
+				preview.classList.remove('is-visible');
+			};
+		}
+
 	</script>
 </body>
 </html>

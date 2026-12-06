@@ -18,27 +18,23 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <script defer src="js/bootstrap.bundle.min.js"></script>
 	
+	
 <style>
 	/* CSS STARTS HERE */
-	[class^="col-"], [class*=" col-"] {
-		padding-top: 0;
-		padding-bottom: 0;
-	}
-
 	body {
-		font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-family: 'Plus Jakarta Sans', sans-serif;
 		font-weight: 400;
 		line-height: 1.65;
-		letter-spacing: 0.01em;
 		color: #193b54;
 	}
 
-	/* Shared Navy Background & Light Text Weight */
+	/* Blue background */
 	.site-navbar,
 	.site-footer {
 		background-color: #193b54;
 	}
 
+	/* Paragraph text */
 	.project-meta-row p,
 	.card-body p,
 	.footer-info p,
@@ -46,7 +42,7 @@
 		font-weight: 300;
 	}
 
-	/* Section Heading with Line (matches homepage) */
+	/* Section heading with L=line */
 	.section-heading {
 		display: flex;
 		align-items: center;
@@ -54,7 +50,6 @@
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.14em;
-		color: #193b54;
 	}
 
 	.section-heading::after {
@@ -64,13 +59,12 @@
 		background-color: #c3ccd6;
 	}
 
-	/* Project Title Style (matches homepage h2) */
+	/* Project titles */
 	.project-title {
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		line-height: 1.25;
-		color: #193b54;
 		margin-bottom: 0.75rem;
 		text-align: center;
 	}
@@ -82,51 +76,54 @@
 		margin-bottom: 1.5rem;
 	}
 
-	/* Full-bleed cropped showcase images below videos */
-	.showcase-media-row > div:not(:first-child) img {
+	/* Media sizes */
+	.thumb,
+	.showcase-video-stage video,
+	.video-hover-preview,
+	.card-body img {
 		width: 100%;
-		height: 100%;
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
 		display: block;
+	}
+
+	/* Thumnail images */
+	.thumb {
+		height: 100%;
 		cursor: pointer;
 		transition: transform 0.2s ease, box-shadow 0.2s ease;
 	}
 
-	.showcase-media-row > div:not(:first-child) img:hover {
+	.thumb:hover {
 		transform: translateY(-2px);
 		box-shadow: 0 6px 16px rgba(25, 59, 84, 0.2);
 	}
 
-	/* Slightly larger centered video stage + hover overlay */
+	/* Video and hover overlay container */
 	.showcase-video-stage {
 		position: relative;
 		width: 100%;
 		max-width: 880px;
-		margin-left: auto;
-		margin-right: auto;
+		margin: 0 auto;
 		aspect-ratio: 16 / 9;
 	}
 
-	.showcase-video-stage video,
-	.showcase-video-stage .video-hover-preview {
-		display: block;
-		width: 100%;
+	.showcase-video-stage video {
 		height: 100%;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
 	}
 
-	.showcase-video-stage .video-hover-preview {
+	.video-hover-preview {
 		position: absolute;
-		inset: 0;
+		top: 0;
+		left: 0;
+		height: 100%;
 		z-index: 2;
 		opacity: 0;
 		pointer-events: none;
 		transition: opacity 0.2s ease;
 	}
 
-	.showcase-video-stage .video-hover-preview.is-visible {
+	.video-hover-preview.is-visible {
 		opacity: 1;
 	}
 
@@ -134,50 +131,83 @@
 	.two-col-projects-row .card-body {
 		background-color: #E6EDF6;
 		height: 100%;
-		padding: 1.5rem 1.75rem 1.75rem 1.75rem;
+		padding: 1.5rem 1.75rem 1.75rem;
 	}
 
 	.card-body img {
-		width: 100%;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
 		margin-bottom: 1rem;
 	}
 
-	/* Full uncropped horizontal image in See Animation Work */
+	/* See Animation Work Section */
+	.cross-link-section {
+		background-color: #D0D9E8;
+		margin-left: -0.75rem;
+		margin-right: -0.75rem;
+	}
+
 	.cross-link-row img {
 		width: 100%;
-		height: auto;
 		display: block;
 	}
 
-	.two-col-projects-row,
-	.cross-link-section,
-	.site-footer {
-		content-visibility: auto;
-		contain-intrinsic-size: auto 520px;
+	/* Navigation */
+
+	.nav-pill-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #00668A;
+		color: #ffffff;
+		border: none;
+		border-radius: 999px;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+		transition: background-color 0.2s ease, transform 0.2s ease;
+		cursor: pointer;
 	}
 
-	/* See Animation Work Full-Bleed Section Background */
-	.cross-link-section {
-		background-color: #D0D9E8;
-		margin-left: calc(-1 * var(--bs-gutter-x, 0.75rem) * 0.5);
-		margin-right: calc(-1 * var(--bs-gutter-x, 0.75rem) * 0.5);
+	.nav-pill-btn:hover {
+		background-color: #007aa6;
+		transform: translateY(-1px);
 	}
 
-	/* Navigation Styling */
-	.site-navbar {
-		position: sticky;
-		top: 0;
-		z-index: 1030;
-		transition: transform 0.35s ease;
+	.nav-brand-btn {
+		position: relative;
 	}
 
-	.site-navbar.nav-hidden {
-		transform: translateY(-100%);
+	.nav-avatar {
+		position: absolute;
+		bottom: 0;
+		object-fit: contain;
 	}
 
-	/* Footer Styling */
+	.nav-link-group {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		flex-wrap: wrap;
+	}
+
+	/* Tags */
+	.tag-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		margin: 0.65rem 0;
+	}
+
+	.work-tag {
+		background-color: #ffffff;
+		color: #BC8CC3;
+		border: 1.5px solid #BC8CC3;
+		border-radius: 999px;
+		padding: 0.32rem 1.05rem;
+		font-size: 0.85rem;
+	}
+
+	/* Footer */
 	.site-footer {
 		color: #ffffff;
 	}
@@ -194,22 +224,16 @@
 
 	.footer-info p {
 		margin: 0;
-		line-height: 1.55;
-	}
-
-	.footer-brand-line {
-		letter-spacing: 0.05em;
 	}
 
 	.footer-copy {
-		margin-top: 0.45rem !important;
+		margin-top: 0.45rem;
 		opacity: 0.9;
 	}
 
 	.footer-links {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
 		gap: 0.6rem;
 	}
 
@@ -218,10 +242,9 @@
 		align-items: center;
 		gap: 0.65rem;
 		color: #ffffff;
-		letter-spacing: 0.02em;
 		text-decoration: underline;
 		text-underline-offset: 4px;
-		transition: opacity 0.2s ease, transform 0.2s ease;
+		transition: color 0.2s ease, transform 0.2s ease;
 	}
 
 	.footer-link-item:hover {
@@ -233,90 +256,16 @@
 		width: 16px;
 		height: 16px;
 		object-fit: contain;
-		flex-shrink: 0;
 	}
 
-	/* Buttons */
-	.nav-pill-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		background-color: #00668A;
-		color: #ffffff;
-		border: none;
-		border-radius: 999px;
-		font-family: inherit;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		line-height: 1;
-		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-		transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-		cursor: pointer;
-	}
-
-	.nav-pill-btn:hover {
-		background-color: #007aa6;
-		transform: translateY(-1px);
-	}
-
-	.nav-brand-btn {
-		position: relative;
-		overflow: visible;
-	}
-
-	.nav-avatar {
-		position: absolute;
-		bottom: 0;
-		object-fit: contain;
-		object-position: bottom;
-	}
-
-	.nav-link-group {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		flex-wrap: wrap;
-	}
-
-	/* Labels */
-	.tag-group {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.55rem;
-		margin: 0.65rem 0;
-	}
-
-	.work-tag {
-		display: inline-block;
-		background-color: #ffffff;
-		color: #BC8CC3;
-		border: 1.5px solid #BC8CC3;
-		border-radius: 999px;
-		padding: 0.32rem 1.05rem;
-		font-size: 0.85rem;
-		font-weight: 400;
-		letter-spacing: 0.02em;
-		line-height: 1.2;
-		pointer-events: none;
-		user-select: none;
-	}
-
-	/* CSS (LG) */
+	/* Desktop (LG) */
 	@media (min-width: 1024px) {
-		.site-navbar,
-		.section-heading-row,
-		.project-title-row,
-		.showcase-media-row,
-		.project-meta-row,
-		.two-col-projects-row,
-		.cross-link-row,
-		.site-footer {
+		.page-section {
 			padding-left: 4rem;
 			padding-right: 4rem;
 		}
 		.site-navbar {
-			padding-top: calc(14px + 0.55rem);
+			padding-top: 1.4rem;
 			padding-bottom: 0.55rem;
 		}
 		.section-heading-row {
@@ -386,21 +335,14 @@
 		}
 	}
 
-	/* CSS (MD) */
+	/* Tablet (MD) */
 	@media (min-width: 768px) and (max-width: 1023px) {
-		.site-navbar,
-		.section-heading-row,
-		.project-title-row,
-		.showcase-media-row,
-		.project-meta-row,
-		.two-col-projects-row,
-		.cross-link-row,
-		.site-footer {
+		.page-section {
 			padding-left: 2.25rem;
 			padding-right: 2.25rem;
 		}
 		.site-navbar {
-			padding-top: calc(14px + 0.45rem);
+			padding-top: 1.3rem;
 			padding-bottom: 0.45rem;
 		}
 		.section-heading-row {
@@ -417,9 +359,10 @@
 		.project-title {
 			font-size: 1.5rem;
 		}
-		.showcase-media-row {
+		.showcase-media-row,
+		.two-col-projects-row {
 			padding-top: 0.5rem;
-			padding-bottom: 1rem;
+			padding-bottom: 1.5rem;
 		}
 		.project-meta-row {
 			padding-top: 0.5rem;
@@ -428,10 +371,6 @@
 		.project-meta-row p,
 		.card-body p {
 			font-size: 1rem;
-		}
-		.two-col-projects-row {
-			padding-top: 0.5rem;
-			padding-bottom: 2.25rem;
 		}
 		.cross-link-section {
 			margin-top: 1.5rem;
@@ -470,21 +409,14 @@
 		}
 	}
 
-	/* CSS (SM) */
+	/* Mobile (SM) */
 	@media (max-width: 767px) {
-		.site-navbar,
-		.section-heading-row,
-		.project-title-row,
-		.showcase-media-row,
-		.project-meta-row,
-		.two-col-projects-row,
-		.cross-link-row,
-		.site-footer {
+		.page-section {
 			padding-left: 1.25rem;
 			padding-right: 1.25rem;
 		}
 		.site-navbar {
-			padding-top: calc(14px + 0.4rem);
+			padding-top: 1.25rem;
 			padding-bottom: 0.4rem;
 		}
 		.section-heading-row {
@@ -505,17 +437,14 @@
 			padding-top: 0.4rem;
 			padding-bottom: 0.85rem;
 		}
-		.project-meta-row {
+		.project-meta-row,
+		.two-col-projects-row {
 			padding-top: 0.4rem;
 			padding-bottom: 1.75rem;
 		}
 		.project-meta-row p,
 		.card-body p {
 			font-size: 0.95rem;
-		}
-		.two-col-projects-row {
-			padding-top: 0.4rem;
-			padding-bottom: 1.75rem;
 		}
 		.cross-link-section {
 			margin-top: 1rem;
@@ -568,7 +497,7 @@
 	<!-- XS < 576,   SM >= 576,   MD >= 768,   LG >= 1024,   XL >= 1280,   2XL >= 1536 -->
 	<div class="container-fluid">
 		<!-- Navigation -->
-		<div class="row site-navbar align-items-center" id="mainNavbar">
+		<div class="row page-section site-navbar align-items-center" id="mainNavbar">
 			<div class="col-sm-12 col-md-4 col-lg-4">
 				<button class="nav-pill-btn nav-brand-btn" onclick="window.location.href='FINAL_HOME.html'">
 					<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="nav-avatar">
@@ -583,23 +512,23 @@
 		</div>
 
 		<!-- UI Header -->
-		<div class="row section-heading-row">
+		<div class="row page-section section-heading-row">
 			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">UI/UX</div>
 		</div>
 		
 		<!-- AnatoMoves -->
-		<div class="row project-title-row">
+		<div class="row page-section project-title-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<h2 class="project-title">ANATOMOVES</h2>
 			</div>
 		</div>
 		
-		<div class="row showcase-media-row g-4">
+		<div class="row page-section showcase-media-row g-4">
 			<!-- Video -->
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="showcase-video-stage">
 					<video loop muted playsinline controls preload="metadata" poster="final-images/anatomoves-img1.png"><source src="final-vid/Design Your Anatomy Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
-					<img src="" alt="" class="video-hover-preview" aria-hidden="true">
+					<img src="..." alt="" class="video-hover-preview">
 				</div>
 			</div>
 	
@@ -618,7 +547,7 @@
 			</div>
 		</div>
 		
-		<div class="row project-meta-row">
+		<div class="row page-section project-meta-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="tag-group">
 					<span class="work-tag">Interface</span>
@@ -632,18 +561,18 @@
 		</div>
 		
 		<!-- DnD -->
-		<div class="row project-title-row">
+		<div class="row page-section project-title-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<h2 class="project-title">DUNGEONS &amp; DRAGONS AR</h2>
 			</div>
 		</div>
 		
-		<div class="row showcase-media-row g-4">
+		<div class="row page-section showcase-media-row g-4">
 			<!-- Video -->
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="showcase-video-stage">
 					<video id="dndVideo" loop muted playsinline controls preload="none" poster="final-images/dnd-img1.png"><source src="final-vid/Dungeons & Drawings AR App _ Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
-					<img src="" alt="" class="video-hover-preview" aria-hidden="true">
+					<img src="..." alt="" class="video-hover-preview">
 				</div>
 			</div>
 	
@@ -662,7 +591,7 @@
 			</div>
 		</div>
 		
-		<div class="row project-meta-row">
+		<div class="row page-section project-meta-row">
 			<div class="col-sm-12 col-md-12 col-lg-12">
 				<div class="tag-group">
 					<span class="work-tag">AR</span>
@@ -674,7 +603,7 @@
 		</div>
 		
 		<!-- Smaller cards -->
-		<div class="row two-col-projects-row g-4">
+		<div class="row page-section two-col-projects-row g-4">
 			<div class="col-sm-12 col-md-6 col-lg-6">
 				<div id="themeCard" class="card-body">
 					<h2 class="project-title">COMCAST IOP EMPLOYEE PORTAL</h2>
@@ -704,7 +633,7 @@
 			</div>
 		</div>
 		
-		<div class="row two-col-projects-row g-4">
+		<div class="row page-section two-col-projects-row g-4">
 			<div class="col-sm-12 col-md-6 col-lg-6">
 				<div class="card-body">
 					<h2 class="project-title">ROLE CALL</h2>
@@ -735,13 +664,13 @@
 		
 		<!-- SEE ANIMATION WORK SECTION -->
 		<div class="cross-link-section">
-			<div class="row project-title-row">
+			<div class="row page-section project-title-row">
 				<div class="col-sm-12 col-md-12 col-lg-12">
 					<h2 class="project-title">SEE ANIMATION WORK</h2>
 				</div>
 			</div>
 			
-			<div class="row cross-link-row g-4">
+			<div class="row page-section cross-link-row g-4">
 				<div class="col-sm-12 col-md-9 col-lg-10">
 					<img src="final-images/UI/anim-splash.png" loading="lazy" alt="See Animation Work">
 				</div>
@@ -752,7 +681,7 @@
 		</div>
 		
 		<!-- FOOTER -->
-		<div class="row site-footer align-items-center justify-content-between">
+		<div class="row page-section site-footer align-items-center justify-content-between">
 			<div class="col-sm-12 col-md-8 col-lg-8 footer-left">
 				<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="footer-avatar">
 				<div class="footer-info">
@@ -763,19 +692,19 @@
 			<div class="col-sm-12 col-md-4 col-lg-4 d-flex justify-content-md-end footer-links-wrap">
 				<div class="footer-links">
 					<a href="FINAL_ABOUT.html#contact" class="footer-link-item">
-						<img src="final-images/mailIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<img src="final-images/mailIcon.png" alt="" class="footer-icon">
 						<span>Contact</span>
 					</a>
 					<a href="https://www.linkedin.com/in/sophia-reeder-38414a1b7/" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-						<img src="final-images/inIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<img src="final-images/inIcon.png" alt="" class="footer-icon">
 						<span>LinkedIn</span>
 					</a>
 					<a href="https://www.youtube.com/@sophfeia" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-						<img src="final-images/tubeIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<img src="final-images/tubeIcon.png" alt="" class="footer-icon">
 						<span>YouTube</span>
 					</a>
 					<a href="Sophia%20Reeder%20CV%20copy.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-						<img src="final-images/cvIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<img src="final-images/cvIcon.png" alt="" class="footer-icon">
 						<span>CV</span>
 					</a>
 				</div>
@@ -807,6 +736,11 @@
 			};
 		}
 
+		// Load the D&D video after the rest of the page finishes loading
+		window.onload = function () {
+			const dndVideo = document.getElementById('dndVideo');
+			dndVideo.load();
+		};
 	</script>
 </body>
 </html>
