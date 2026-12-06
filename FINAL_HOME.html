@@ -1,9 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="Keywords" content="HTML, CSS, JavaScript, Image Resizer, Labeler">
-    <meta name="Description" content="Exercise 3 - JavaScript Application">
+    <meta name="Keywords" content="Sophia Reeder, UI/UX Designer, Animator, Portfolio, Interactive Media">
+    <meta name="Description" content="Portfolio of Sophia Reeder — UI/UX Designer and Animator.">
     <meta name="author" content="Sophia Reeder">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -12,28 +12,17 @@
     <!-- Cool fonts I'm using -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
     <!-- Bootstrap & CSS -->
     <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/grid.css">
-    <link rel="stylesheet" href="css/Class3_firstCSSPage.css">
     <script src="js/bootstrap.bundle.min.js"></script>
 	
-	<style>
-		
-		
-	/* CSS STARTSS HERE */
-		
-		
+<style>
+	/* CSS STARTS HERE */
 	[class^="col-"], [class*=" col-"] {
 		padding-top: 0;
 		padding-bottom: 0;
-	} /* END OF CLASS */
-
-	/* Font Styling (default) */
-	html {
-		font-size: 16px;
 	}
 
 	body {
@@ -44,13 +33,109 @@
 		color: #193b54;
 	}
 
-	.hero-reveal-layer {
+	/* Shared Navy Background & Light Text Weight */
+	.hero-base-layer,
+	.site-navbar,
+	.site-footer {
+		background-color: #193b54;
+	}
+
+	.hero-intro,
+	.featured-details p,
+	.footer-info p,
+	.footer-link-item {
+		font-weight: 300;
+	}
+
+	/* HERO SECTION & MASK */
+	.hero-mask-wrapper {
+		position: relative;
+		overflow: hidden;
+		user-select: none;
+	}
+
+	.hero-layer {
 		position: absolute;
 		top: 0;
 		left: 0;
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 4.5%;
+	}
+
+	.hero-base-layer {
+		color: #f4f7fa;
+	}
+
+	.hero-reveal-layer {
+		background-color: #f4f7fa;
+		background-image: radial-gradient(#d5dde6 1.25px, transparent 1.25px);
+		background-size: 18px 18px;
+		color: #193b54;
 		clip-path: circle(0px at 50% 50%);
 		transition: clip-path 0.08s ease-out;
 		pointer-events: none;
+	}
+
+	.hero-content {
+		width: 100%;
+		max-width: 1440px;
+		position: relative;
+	}
+
+	.hero-intro {
+		font-size: clamp(0.95rem, 1.85vw, 1.9rem);
+		line-height: 1.35;
+		letter-spacing: 0.01em;
+		margin-bottom: clamp(2.25rem, 5.5vw, 5.25rem);
+	}
+
+	.hero-main-row {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		justify-content: flex-start;
+		padding-bottom: clamp(18px, 2.8vw, 42px);
+	}
+
+	.hero-name {
+		font-family: 'Gochi Hand', cursive;
+		font-size: clamp(3.6rem, 9.6vw, 9.25rem);
+		line-height: 0.78;
+		font-weight: 400;
+		text-align: left;
+		color: #193b54;
+		margin: 0;
+		position: relative;
+		z-index: 2;
+	}
+
+	.hero-character {
+		position: absolute;
+		right: 3%;
+		bottom: -4px;
+		width: clamp(78px, 11.2vw, 165px);
+		height: auto;
+		object-fit: contain;
+		z-index: 2;
+	}
+
+	.hero-divider {
+		width: 100%;
+		height: 1.5px;
+		position: relative;
+		z-index: 1;
+	}
+
+	.hero-base-layer .hero-divider {
+		background-color: rgba(244, 247, 250, 0.7);
+	}
+
+	.hero-reveal-layer .hero-divider {
+		background-color: rgba(25, 59, 84, 0.45);
 	}
 
 	/* Heading Font Style */
@@ -64,7 +149,6 @@
 		color: #193b54;
 	}
 
-	/* Heading Line Style */
 	.section-heading::after {
 		content: "";
 		flex: 1;
@@ -81,17 +165,12 @@
 	}
 
 	.featured-details p {
-		font-weight: 300;
 		line-height: 1.7;
 		margin-top: 0.85rem;
 		margin-bottom: 1.5rem;
 	}
 
 	/* Carousel Styling */
-	.carousel-section-row .card, .carousel-section-row .card-img-top {
-		border-radius: 0 !important;
-	}
-
 	.carousel-section-row .card-img-top {
 		width: 100%;
 		aspect-ratio: 16 / 9;
@@ -109,22 +188,19 @@
 		margin-bottom: 0.65rem;
 	}
 
+	.carousel-controls-row {
+		padding-top: 1rem;
+	}
+
 	/* Navigation Styling */
 	.site-navbar {
 		position: sticky;
 		top: 0;
 		z-index: 1030;
-		background-color: #193b54;
-		transition: transform 0.35s ease;
 	}
 
-	.site-navbar.nav-hidden {
-		transform: translateY(-100%);
-	}
-
-	/* Footer styling */
+	/* Footer Styling */
 	.site-footer {
-		background-color: #193b54;
 		color: #ffffff;
 	}
 
@@ -140,7 +216,6 @@
 
 	.footer-info p {
 		margin: 0;
-		font-weight: 300;
 		line-height: 1.55;
 	}
 
@@ -165,7 +240,6 @@
 		align-items: center;
 		gap: 0.65rem;
 		color: #ffffff;
-		font-weight: 300;
 		letter-spacing: 0.02em;
 		text-decoration: underline;
 		text-underline-offset: 4px;
@@ -189,32 +263,23 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		background-color: #3b617d;
+		background-color: #00668A;
 		color: #ffffff;
 		border: none;
 		border-radius: 999px;
-		font-family: 'Plus Jakarta Sans', sans-serif;
+		font-family: inherit;
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		line-height: 1;
 		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-		transition: background-color 0.2s ease, transform 0.2s ease;
+		transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 		cursor: pointer;
 	}
 
 	.nav-pill-btn:hover {
-		background-color: #497494;
+		background-color: #007aa6;
 		transform: translateY(-1px);
-	}
-
-	/* Button Variant (See More) */
-	.btn-see-more {
-		background-color: #9D769C;
-	}
-
-	.btn-see-more:hover {
-		background-color: #845e83;
 	}
 
 	.nav-brand-btn {
@@ -227,7 +292,6 @@
 		bottom: 0;
 		object-fit: contain;
 		object-position: bottom;
-		border-radius: 4px;
 	}
 
 	.nav-link-group {
@@ -235,22 +299,21 @@
 		align-items: center;
 		justify-content: flex-end;
 		flex-wrap: wrap;
-	}
+	}	
 
 	/* Labels */
 	.tag-group {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.55rem;
-		margin-top: 0.65rem;
-		margin-bottom: 0.65rem;
+		margin: 0.65rem 0;
 	}
 
 	.work-tag {
 		display: inline-block;
-		background-color: #c3ccd6;
-		color: #1d3c4e;
-		border: 1.5px solid #1d3c4e;
+		background-color: #ffffff;
+		color: #BC8CC3;
+		border: 1.5px solid #BC8CC3;
 		border-radius: 999px;
 		padding: 0.32rem 1.05rem;
 		font-size: 0.85rem;
@@ -261,21 +324,30 @@
 		user-select: none;
 	}
 
-		
-
 	/* CSS (LG) */
-	@media (min-width: 1024px) and (max-width: 2560px) {
+	@media (min-width: 1024px) {
+		.site-navbar,
+		.section-heading-row,
+		.featured-row,
+		.carousel-section-row,
+		.site-footer {
+			padding-left: 4rem;
+			padding-right: 4rem;
+		}
 		.site-navbar {
-			padding: calc(14px + 0.55rem) 4rem 0.55rem 4rem;
+			padding-top: calc(14px + 0.55rem);
+			padding-bottom: 0.55rem;
 		}
 		.section-heading-row {
-			padding: 4rem 4rem 1.25rem 4rem;
+			padding-top: 4rem;
+			padding-bottom: 1.25rem;
 		}
 		.section-heading {
 			font-size: 0.95rem;
 		}
 		.featured-row {
-			padding: 1.25rem 4rem 2.75rem 4rem;
+			padding-top: 1.25rem;
+			padding-bottom: 2.75rem;
 			align-items: center;
 		}
 		.featured-details {
@@ -288,20 +360,19 @@
 			font-size: 1.05rem;
 		}
 		.carousel-section-row {
-			padding: 0.75rem 4rem 2.5rem 4rem;
+			padding-top: 0.75rem;
+			padding-bottom: 2.5rem;
 		}
 		.carousel-section-row .carousel-inner {
 			min-height: 410px;
-		}
-		.carousel-controls-row {
-			padding-top: 1.25rem;
 		}
 		.card-title {
 			font-size: 1.2rem;
 		}
 		.site-footer {
 			margin-top: 3rem;
-			padding: 2.25rem 4rem;
+			padding-top: 2.25rem;
+			padding-bottom: 2.25rem;
 		}
 		.footer-avatar {
 			width: 105px;
@@ -316,7 +387,7 @@
 			font-size: 15px;
 		}
 		.nav-brand-btn {
-			padding: 0.5rem 1.4rem 0.5rem 3.75rem;
+			padding-left: 3.75rem;
 		}
 		.nav-avatar {
 			left: 0.55rem;
@@ -326,26 +397,35 @@
 		.nav-link-group {
 			gap: 1.15rem;
 		}
-	} /* END OF MEDIA QUERY */
+	}
 
-		
-		
 	/* CSS (MD) */
 	@media (min-width: 768px) and (max-width: 1023px) {
+		.site-navbar,
+		.section-heading-row,
+		.featured-row,
+		.carousel-section-row,
+		.site-footer {
+			padding-left: 2.25rem;
+			padding-right: 2.25rem;
+		}
 		.site-navbar {
-			padding: calc(14px + 0.45rem) 2.25rem 0.45rem 2.25rem;
+			padding-top: calc(14px + 0.45rem);
+			padding-bottom: 0.45rem;
 		}
 		.section-heading-row {
-			padding: 3rem 2.25rem 1rem 2.25rem;
+			padding-top: 3rem;
+			padding-bottom: 1rem;
 		}
 		.section-heading {
 			font-size: 0.9rem;
 		}
 		.featured-row {
-			padding: 1rem 2.25rem 2.25rem 2.25rem;
+			padding-top: 1rem;
+			padding-bottom: 2.25rem;
 		}
 		.featured-details {
-			padding-top: 1.5rem;
+				padding-top: 1.5rem;
 		}
 		.featured-details h2 {
 			font-size: 1.5rem;
@@ -354,20 +434,19 @@
 			font-size: 1rem;
 		}
 		.carousel-section-row {
-			padding: 0.5rem 2.25rem 2rem 2.25rem;
+			padding-top: 0.5rem;
+			padding-bottom: 2rem;
 		}
 		.carousel-section-row .carousel-inner {
 			min-height: 360px;
-		}
-		.carousel-controls-row {
-			padding-top: 1rem;
 		}
 		.card-title {
 			font-size: 1.1rem;
 		}
 		.site-footer {
 			margin-top: 2.5rem;
-			padding: 1.85rem 2.25rem;
+			padding-top: 1.85rem;
+			padding-bottom: 1.85rem;
 		}
 		.footer-avatar {
 			width: 88px;
@@ -382,7 +461,7 @@
 			font-size: 14px;
 		}
 		.nav-brand-btn {
-			padding: 0.42rem 1.15rem 0.42rem 3.3rem;
+			padding-left: 3.3rem;
 		}
 		.nav-avatar {
 			left: 0.45rem;
@@ -392,23 +471,32 @@
 		.nav-link-group {
 			gap: 0.75rem;
 		}
-	} /* END OF MEDIA QUERY FOR MD */
+	}
 
-		
-		
 	/* CSS (SM) */
 	@media (max-width: 767px) {
+		.site-navbar,
+		.section-heading-row,
+		.featured-row,
+		.carousel-section-row,
+		.site-footer {
+			padding-left: 1.25rem;
+			padding-right: 1.25rem;
+		}
 		.site-navbar {
-			padding: calc(14px + 0.4rem) 1.25rem 0.4rem 1.25rem;
+			padding-top: calc(14px + 0.4rem);
+			padding-bottom: 0.4rem;
 		}
 		.section-heading-row {
-			padding: 2.25rem 1.25rem 0.75rem 1.25rem;
+			padding-top: 2.25rem;
+			padding-bottom: 0.75rem;
 		}
 		.section-heading {
 			font-size: 0.85rem;
 		}
 		.featured-row {
-			padding: 0.75rem 1.25rem 1.75rem 1.25rem;
+			padding-top: 0.75rem;
+			padding-bottom: 1.75rem;
 		}
 		.featured-details {
 			padding-top: 1.25rem;
@@ -420,30 +508,29 @@
 			font-size: 0.95rem;
 		}
 		.carousel-section-row {
-			padding: 0.5rem 1.25rem 1.5rem 1.25rem;
+			padding-top: 0.5rem;
+			padding-bottom: 1.5rem;
 		}
 		.carousel-section-row .carousel-inner {
-			min-height: 1150px;
-		}
-		.carousel-controls-row {
-			padding-top: 0.9rem;
+			min-height: 430px;
 		}
 		.card-title {
 			font-size: 1.05rem;
 		}
 		.site-footer {
 			margin-top: 2rem;
-			padding: 1.5rem 1.25rem;
+			padding-top: 1.5rem;
+			padding-bottom: 1.5rem;
 		}
 		.footer-left {
 			gap: 1rem;
 			margin-bottom: 1rem;
-		}
+		}	
 		.footer-avatar {
 			width: 70px;
 			height: 70px;
 		}
-		.footer-info p,
+		.site-footer p,
 		.footer-link-item {
 			font-size: 14px;
 		}
@@ -452,7 +539,7 @@
 			font-size: 13px;
 		}
 		.nav-brand-btn {
-			padding: 0.38rem 1rem 0.38rem 2.9rem;
+			padding-left: 2.9rem;
 		}
 		.nav-avatar {
 			left: 0.4rem;
@@ -464,48 +551,71 @@
 			gap: 0.45rem;
 			margin-top: 0.4rem;
 		}
-	} /* END OF MEDIA QUERY FOR SM */
-	</style>
-	
-	
-	
+	}
+</style>
 </head>
 
 <body>
-	<!-- Breakpoints: XS < 576, SM >= 576, MD >= 768, LG >= 1024, XL >= 1280-->
-	<div class="container-fluid" id="">
-		<!-- Navbar (sticky) -->
-		<div class="row site-navbar align-items-center" id="mainNavbar">
-			<div class="col-12 col-sm-12 col-md-4 col-lg-4">
+	<div class="container-fluid">
+		<!-- Navbar -->
+		<div class="row site-navbar align-items-center">
+			<div class="col-sm-12 col-md-4 col-lg-4">
 				<button class="nav-pill-btn nav-brand-btn" onclick="window.location.href='FINAL_HOME.html'">
 					<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="nav-avatar">
 					<span>SOPHIA REEDER</span>
 				</button>
 			</div>
-			<div class="col-12 col-sm-12 col-md-8 col-lg-8 nav-link-group">
+			<div class="col-sm-12 col-md-8 col-lg-8 nav-link-group">
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_INTERACTIVE.html'">UI/UX</button>
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_ANIMATION.html'">ANIMATION</button>
 				<button class="nav-pill-btn" onclick="window.location.href='FINAL_ABOUT.html'">ABOUT</button>
 			</div>
 		</div>
 		
-		<!-- Hero & Cursor Mask -->
-		<div class="row" id="">
+		<!-- Hero -->
+		<div class="row">
 			<div class="col-sm-12 col-md-12 col-lg-12 ratio ratio-16x9 hero-mask-wrapper" id="heroMaskBox">
-				<!-- Base Layer -->
-				<img src="final-images/heroimage1.png" class="img-fluid" id="heroBaseImg" alt="Hero homepage image">
-				<!-- Revealed Layer -->
-				<img src="final-images/heroimage2.png" class="img-fluid hero-reveal-layer" id="heroRevealImg" alt="Hero homepage revealed layer">
+				<!-- Base -->
+				<div class="hero-layer hero-base-layer">
+					<div class="hero-content">
+						<div class="hero-intro">
+							<p>Welcome!<br>
+							You’ve reached the portfolio of</p>
+						</div>
+						<div class="hero-main-row">
+							<h1 class="hero-name">Sophia Reeder</h1>
+							<img src="final-images/me-full.png" alt="Sophia Reeder Character" class="hero-character">
+						</div>
+						<div class="hero-divider"></div>
+					</div>
+				</div>
+
+				<!-- Mask -->
+				<div class="hero-layer hero-reveal-layer" id="heroRevealLayer">
+					<div class="hero-content">
+						<div class="hero-intro">
+							<p>Welcome!<br>
+							You’ve reached the portfolio of</p>
+						</div>
+						<div class="hero-main-row">
+							<h1 class="hero-name">Sophia Reeder</h1>
+							<img src="final-images/me-full.png" alt="Sophia Reeder Character" class="hero-character">
+						</div>
+						<div class="hero-divider"></div>
+					</div>
+				</div>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
+		<!-- Featured work heading -->
+		<div class="row section-heading-row">
 			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">FEATURED WORK</div>
 		</div>
 		
-		<div class="row featured-row" id="">
+		<!-- Featured work content -->
+		<div class="row featured-row">
 			<div class="col-sm-12 col-md-12 col-lg-7">
-				<img id="" src="final-images/comcast-img1.png" class="img-fluid" alt="Comcast header image">
+				<img src="final-images/comcast-img1.png" class="img-fluid" alt="Comcast header image">
 			</div>
 			<div class="col-sm-12 col-md-12 col-lg-5 featured-details">
 				<h2>COMCAST IOP EMPLOYEE PORTAL</h2>
@@ -515,13 +625,13 @@
 					<span class="work-tag">Task Manager</span>
 				</div>
 				<p>The Incident Operational Platform (IOP) manages alerts, tracks tickets and documents incidents in conjunction with project management software like Jira.</p>
-				<button class="nav-pill-btn btn-see-more">SEE MORE</button>
+				<button class="nav-pill-btn">SEE MORE</button>
 			</div>
 		</div>
-		
-		<div class="row featured-row" id="">
+
+		<div class="row featured-row">
 			<div class="col-sm-12 col-md-12 col-lg-7">
-				<img id="" src="final-images/anatomoves-img1.png" class="img-fluid" alt="AnatoMoves header image">
+				<img src="final-images/anatomoves-img1.png" class="img-fluid" alt="AnatoMoves header image">
 			</div>
 			<div class="col-sm-12 col-md-12 col-lg-5 featured-details">
 				<h2>ANATOMOVES</h2>
@@ -531,26 +641,26 @@
 					<span class="work-tag">Education</span>
 				</div>
 				<p>An interface created for customizing educational anatomy sessions using real-time motion capture technology.</p>
-				<button class="nav-pill-btn btn-see-more">SEE MORE</button>
+				<button class="nav-pill-btn">SEE MORE</button>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
-			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">GAMES &amp; INTERACTIVE MEDIA</div>
+		<!-- UI header -->
+		<div class="row section-heading-row">
+			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">UI</div>
 		</div>
-		<!-- Carousel 1 (UI) -->
-		<div class="row carousel-section-row">
-			<div class="col-12 col-sm-12 col-md-12 col-lg-12">
-				<div id="carouselMultiple" class="carousel slide" data-bs-ride="carousel">
 
-					<!-- Groups -->
-					<div class="carousel-inner">
+		<!-- UI Carousel -->
+		<div class="row carousel-section-row">
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<div id="carouselMultiple" class="carousel slide" data-bs-ride="carousel">
+					<div class="carousel-inner" id="uiCarouselInner">
 						<!-- Group 1 -->
-						<div class="carousel-item active">
-							<div class="row g-4">
+						<div class="carousel-item active" id="ui-group-1">
+							<div class="row g-4" id="ui-row-1">
 								<div class="col-sm-12 col-md-4 col-lg-4">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/comcast-img1.png" class="card-img-top rounded-0" alt="Project 1">
+										<img src="final-images/comcast-img1.png" class="card-img-top rounded-0" alt="Comcast IOP Employee Portal">
 										<div class="card-body">
 											<h5 class="card-title">Comcast IOP Employee Portal</h5>
 											<div class="tag-group">
@@ -561,9 +671,9 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-sm-12 col-md-4 col-lg-4">
+								<div class="col-sm-12 col-md-4 col-lg-4" id="ui-card-2">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/dnd-img1.png" class="card-img-top rounded-0" alt="Project 2">
+										<img src="final-images/dnd-img1.png" class="card-img-top rounded-0" alt="D&amp;D Project">
 										<div class="card-body">
 											<h5 class="card-title">D&amp;D Project</h5>
 											<div class="tag-group">
@@ -574,9 +684,9 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-sm-12 col-md-4 col-lg-4">
+								<div class="col-sm-12 col-md-4 col-lg-4" id="ui-card-3">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/anatomoves-img1.png" class="card-img-top rounded-0" alt="Project 3">
+										<img src="final-images/anatomoves-img1.png" class="card-img-top rounded-0" alt="AnatoMoves">
 										<div class="card-body">
 											<h5 class="card-title">AnatoMoves</h5>
 											<div class="tag-group">
@@ -591,11 +701,11 @@
 						</div>
 
 						<!-- Group 2 -->
-						<div class="carousel-item">
-							<div class="row g-4">
+						<div class="carousel-item" id="ui-group-2">
+							<div class="row g-4" id="ui-row-2">
 								<div class="col-sm-12 col-md-4 col-lg-4">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/ctrl-img1.png" class="card-img-top rounded-0" alt="Project 4">
+										<img src="final-images/ctrl-img1.png" class="card-img-top rounded-0" alt="Ctrl+Shift Webpage">
 										<div class="card-body">
 											<h5 class="card-title">Ctrl+Shift Webpage</h5>
 											<div class="tag-group">
@@ -606,9 +716,9 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-sm-12 col-md-4 col-lg-4">
+								<div class="col-sm-12 col-md-4 col-lg-4" id="ui-card-5">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/goodsoup-img1.png" class="card-img-top rounded-0" alt="Project 5">
+										<img src="final-images/goodsoup-img1.png" class="card-img-top rounded-0" alt="Good Soup">
 										<div class="card-body">
 											<h5 class="card-title">Good Soup</h5>
 											<div class="tag-group">
@@ -619,9 +729,9 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-sm-12 col-md-4 col-lg-4">
+								<div class="col-sm-12 col-md-4 col-lg-4" id="ui-card-6">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/rolecall-img1.png" class="card-img-top rounded-0" alt="Project 6">
+										<img src="final-images/rolecall-img1.png" class="card-img-top rounded-0" alt="Role Call">
 										<div class="card-body">
 											<h5 class="card-title">Role Call</h5>
 											<div class="tag-group">
@@ -635,36 +745,33 @@
 							</div>
 						</div>
 					</div>
-
 				</div>
 			</div>
-			<!-- Centered Controls -->
+
 			<div class="col-sm-12 col-md-12 col-lg-12 d-flex justify-content-center align-items-center carousel-controls-row">
 				<div class="d-flex gap-2">
-					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev">
-					&larr; Prev </button>
-					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple" data-bs-slide="next">
-					Next &rarr; </button>
+					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev">&larr; Prev</button>
+					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple" data-bs-slide="next">Next &rarr;</button>
 				</div>
 			</div>
 		</div>
 		
-		<div class="row section-heading-row" id="">
+		<!-- Animation Heading -->
+		<div class="row section-heading-row">
 			<div class="col-sm-12 col-md-12 col-lg-12 section-heading">ANIMATION</div>
 		</div>
-		<!-- Carousel 2 (Animation) -->
-		<div class="row carousel-section-row">
-			<div class="col-12 col-sm-12 col-md-12 col-lg-12">
-				<div id="carouselMultiple2" class="carousel slide" data-bs-ride="carousel">
 
-					<!-- Groups -->
-					<div class="carousel-inner">
+		<!-- Animation Carousel -->
+		<div class="row carousel-section-row">
+			<div class="col-sm-12 col-md-12 col-lg-12">
+				<div id="carouselMultiple2" class="carousel slide" data-bs-ride="carousel">
+					<div class="carousel-inner" id="animCarouselInner">
 						<!-- Group 1 -->
-						<div class="carousel-item active">
-							<div class="row g-4">
+						<div class="carousel-item active" id="anim-group-1">
+							<div class="row g-4" id="anim-row-1">
 								<div class="col-sm-12 col-md-4 col-lg-4">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/arro-img1.png" class="card-img-top rounded-0" alt="Project 1">
+										<img src="final-images/arro-img1.png" class="card-img-top rounded-0" alt="Arro">
 										<div class="card-body">
 											<h5 class="card-title">Arro</h5>
 											<div class="tag-group">
@@ -675,9 +782,9 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-sm-12 col-md-4 col-lg-4">
+								<div class="col-sm-12 col-md-4 col-lg-4" id="anim-card-2">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/catch-img1.png" class="card-img-top rounded-0" alt="Project 2">
+										<img src="final-images/catch-img1.png" class="card-img-top rounded-0" alt="Catch Me if You Can">
 										<div class="card-body">
 											<h5 class="card-title">Catch Me if You Can</h5>
 											<div class="tag-group">
@@ -688,9 +795,9 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-sm-12 col-md-4 col-lg-4">
+								<div class="col-sm-12 col-md-4 col-lg-4" id="anim-card-3">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/roam-img1.png" class="card-img-top rounded-0" alt="Project 3">
+										<img src="final-images/roam-img1.png" class="card-img-top rounded-0" alt="Room to Roam">
 										<div class="card-body">
 											<h5 class="card-title">Room to Roam</h5>
 											<div class="tag-group">
@@ -705,11 +812,11 @@
 						</div>
 
 						<!-- Group 2 -->
-						<div class="carousel-item">
-							<div class="row g-4 justify-content-center">
+						<div class="carousel-item" id="anim-group-2">
+							<div class="row g-4 justify-content-center" id="anim-row-2">
 								<div class="col-sm-12 col-md-4 col-lg-4">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/beware-img1.png" class="card-img-top rounded-0" alt="Project 4">
+										<img src="final-images/beware-img1.png" class="card-img-top rounded-0" alt="Beware of Bevis">
 										<div class="card-body">
 											<h5 class="card-title">Beware of Bevis</h5>
 											<div class="tag-group">
@@ -720,9 +827,9 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-sm-12 col-md-4 col-lg-4">
+								<div class="col-sm-12 col-md-4 col-lg-4" id="anim-card-5">
 									<div class="card h-100 rounded-0 overflow-hidden">
-										<img src="final-images/uninter-img1.png" class="card-img-top rounded-0" alt="Project 5">
+										<img src="final-images/uninter-img1.png" class="card-img-top rounded-0" alt="Uninterrupted">
 										<div class="card-body">
 											<h5 class="card-title">Uninterrupted</h5>
 											<div class="tag-group">
@@ -736,83 +843,155 @@
 							</div>
 						</div>
 					</div>
-
 				</div>
 			</div>
-			<!-- Centering Buttons -->
+
 			<div class="col-sm-12 col-md-12 col-lg-12 d-flex justify-content-center align-items-center carousel-controls-row">
 				<div class="d-flex gap-2">
-					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple2" data-bs-slide="prev">
-					&larr; Prev
-					</button>
-					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple2" data-bs-slide="next">
-					Next &rarr;
-					</button>
+					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple2" data-bs-slide="prev">&larr; Prev</button>
+					<button class="nav-pill-btn" type="button" data-bs-target="#carouselMultiple2" data-bs-slide="next">Next &rarr;</button>
 				</div>
 			</div>
 		</div>
 		
 		<!-- FOOTER -->
-		<div class="row site-footer align-items-center justify-content-between" id="">
-			<div class="col-12 col-sm-12 col-md-8 col-lg-8 border-0 py-0 footer-left">
+		<div class="row site-footer align-items-center justify-content-between">
+			<div class="col-sm-12 col-md-8 col-lg-8 footer-left">
 				<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="footer-avatar">
 				<div class="footer-info">
 					<p class="footer-brand-line">SOPHIA REEDER &nbsp;|&nbsp; <em>sophia.reeder@gmail.com</em></p>
 					<p class="footer-copy">@2026</p>
 				</div>
 			</div>
-			<div class="col-12 col-sm-12 col-md-auto col-lg-auto border-0 py-0 footer-links">
-				<!-- Contact Link -->
-				<a href="FINAL_ABOUT.html#contact" class="footer-link-item">
-					<img src="final-images/mailIcon.png" alt="" class="footer-icon" aria-hidden="true">
-					<span>Contact</span>
-				</a>
-				<!-- LinkedIn -->
-				<a href="https://www.linkedin.com/in/sophia-reeder-38414a1b7/" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<img src="final-images/inIcon.png" alt="" class="footer-icon" aria-hidden="true">
-					<span>LinkedIn</span>
-				</a>
-				<!-- YouTube -->
-				<a href="https://www.youtube.com/@sophfeia" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<img src="final-images/tubeIcon.png" alt="" class="footer-icon" aria-hidden="true">
-					<span>YouTube</span>
-				</a>
-				<!-- CV Link -->
-				<a href="Sophia%20Reeder%20CV%20copy.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-item">
-					<img src="final-images/cvIcon.png" alt="" class="footer-icon" aria-hidden="true">
-					<span>CV</span>
-				</a>
+			<div class="col-sm-12 col-md-4 col-lg-4 d-flex justify-content-md-end footer-links-wrap">
+				<div class="footer-links">
+					<a href="FINAL_ABOUT.html#contact" class="footer-link-item">
+						<img src="final-images/mailIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>Contact</span>
+					</a>
+					<a href="https://www.linkedin.com/in/sophia-reeder-38414a1b7/" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/inIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>LinkedIn</span>
+					</a>
+					<a href="https://www.youtube.com/@sophfeia" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/tubeIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>YouTube</span>
+					</a>
+					<a href="Sophia%20Reeder%20CV%20copy.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+						<img src="final-images/cvIcon.png" alt="" class="footer-icon" aria-hidden="true">
+						<span>CV</span>
+					</a>
+				</div>
 			</div>
 		</div>
 	</div>
 
-	
-	
-	<!-- JS Starts Here -->
+	<!-- JAVASCRIPT -->
 
 	<!-- Cursor as mask for hero section -->
 	<script>
-	// Hero image and hidden image	
-	var heroBox = document.getElementById("heroMaskBox");
-	var revealImg = document.getElementById("heroRevealImg");
+	const heroBox = document.getElementById("heroMaskBox");
+	const revealLayer = document.getElementById("heroRevealLayer");
+	const circleSize = 180;
 
-	// Size of circle mask
-	var circleSize = 120;
-
-	// Always find mouse when inside hero box
 	function moveSpotlight(event) {
-		var x = event.offsetX;
-		var y = event.offsetY;
+		const rect = heroBox.getBoundingClientRect();
+		const x = event.clientX - rect.left;
+		const y = event.clientY - rect.top;
 
-		// Continuously draw circle
-		// Image style is clipPath - acts as a mask
-		// clipPath requires a string that tells it what the shape, size of shape, and where the shape should be
-		revealImg.style.clipPath = "circle(" + circleSize + "px at " + x + "px " + y + "px)";
+		revealLayer.style.clipPath = "circle(" + circleSize + "px at " + x + "px " + y + "px)";
 	}
 
-	// When the mouse moves in hero box, run/update function
+	function hideSpotlight() {
+		revealLayer.style.clipPath = "circle(0px at 50% 50%)";
+	}
+
 	heroBox.onmousemove = moveSpotlight;
+	heroBox.onmouseleave = hideSpotlight;
 	</script>
 
+	
+	<!-- Responsive Carousel -->
+	<script>
+	const smallScreen = window.matchMedia(
+		// same as SM media query
+		"(max-width: 767px)"
+	);
+
+	function adjustCarouselCards() {
+		// UI carousel elements
+		const uiGroup1 = document.getElementById("ui-group-1");
+		const uiGroup2 = document.getElementById("ui-group-2");
+		const uiRow1 = document.getElementById("ui-row-1");
+		const uiRow2 = document.getElementById("ui-row-2");
+		const uiCard2 = document.getElementById("ui-card-2");
+		const uiCard3 = document.getElementById("ui-card-3");
+		const uiCard5 = document.getElementById("ui-card-5");
+		const uiCard6 = document.getElementById("ui-card-6");
+
+		// Animation carousel elements
+		const animGroup1 = document.getElementById("anim-group-1");
+		const animGroup2 = document.getElementById("anim-group-2");
+		const animRow1 = document.getElementById("anim-row-1");
+		const animRow2 = document.getElementById("anim-row-2");
+		const animCard2 = document.getElementById("anim-card-2");
+		const animCard3 = document.getElementById("anim-card-3");
+		const animCard5 = document.getElementById("anim-card-5");
+
+		if (smallScreen.matches) {
+			// Move cards into single-card slides
+			if (!document.getElementById("ui-sm-slide-2")) {
+				makeSingleSlide("ui-sm-slide-2", uiCard2, uiGroup1);
+				makeSingleSlide("ui-sm-slide-3", uiCard3, document.getElementById("ui-sm-slide-2"));
+				makeSingleSlide("ui-sm-slide-5", uiCard5, uiGroup2);
+				makeSingleSlide("ui-sm-slide-6", uiCard6, document.getElementById("ui-sm-slide-5"));
+
+				makeSingleSlide("anim-sm-slide-2", animCard2, animGroup1);
+				makeSingleSlide("anim-sm-slide-3", animCard3, document.getElementById("anim-sm-slide-2"));
+				makeSingleSlide("anim-sm-slide-5", animCard5, animGroup2);
+			} // END
+
+		} else {
+			// Put cards back for MD and LG screens
+			if (document.getElementById("ui-sm-slide-2")) {
+				uiRow1.appendChild(uiCard2);
+				uiRow1.appendChild(uiCard3);
+				uiRow2.appendChild(uiCard5);
+				uiRow2.appendChild(uiCard6);
+
+				animRow1.appendChild(animCard2);
+				animRow1.appendChild(animCard3);
+				animRow2.appendChild(animCard5);
+
+				// Reset first slide to active
+				uiGroup1.classList.add("active");
+				uiGroup2.classList.remove("active");
+				animGroup1.classList.add("active");
+				animGroup2.classList.remove("active");
+			} // END OF IF
+
+		} // END OF ELSE
+
+	} // END OF FUNCTION
+
+	// Helper to wrap one card in a new .carousel-item and place it right after previousSlide
+	function makeSingleSlide(newSlideId, cardColumn, previousSlide) {
+		const newSlide = document.createElement("div");
+		newSlide.id = newSlideId;
+		newSlide.className = "carousel-item sm-only-slide";
+
+		const newRow = document.createElement("div");
+		newRow.className = "row g-4";
+
+		newRow.appendChild(cardColumn);
+		newSlide.appendChild(newRow);
+		previousSlide.after(newSlide);
+	}
+
+	// RUN FUNCTION
+	adjustCarouselCards();
+	// RUNS FUNCTION AGAIN WHEN SCREEN CROSSES 767px
+	smallScreen.addEventListener("change", adjustCarouselCards);
+	</script>
 </body>
 </html>
