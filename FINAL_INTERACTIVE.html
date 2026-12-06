@@ -82,12 +82,51 @@
 	}
 
 	/* Full-bleed cropped showcase images below videos */
-	.showcase-media-row img {
+	.showcase-media-row > div:not(:first-child) img {
 		width: 100%;
 		height: 100%;
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
 		display: block;
+		cursor: pointer;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.showcase-media-row > div:not(:first-child) img:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 16px rgba(25, 59, 84, 0.2);
+	}
+
+	/* Slightly larger centered video stage + hover overlay */
+	.showcase-video-stage {
+		position: relative;
+		width: 100%;
+		max-width: 880px;
+		margin-left: auto;
+		margin-right: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	.showcase-video-stage video,
+	.showcase-video-stage .video-hover-preview {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.showcase-video-stage .video-hover-preview {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s ease;
+	}
+
+	.showcase-video-stage .video-hover-preview.is-visible {
+		opacity: 1;
 	}
 
 	/* Project Cards */
@@ -104,11 +143,11 @@
 		margin-bottom: 1rem;
 	}
 
-	/* Prevent layout shift while media loads below the fold */
-	.showcase-media-row video,
+	/* Full uncropped horizontal image in See Animation Work */
 	.cross-link-row img {
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
+		width: 100%;
+		height: auto;
+		display: block;
 	}
 
 	.two-col-projects-row,
@@ -555,9 +594,12 @@
 		</div>
 		
 		<div class="row showcase-media-row g-4">
-			<!-- Full-Width Autoplay Looping Video -->
+			<!-- Centered Looping Video with Hover Image Overlay -->
 			<div class="col-sm-12 col-md-12 col-lg-12">
-				<video class="w-100" autoplay loop muted playsinline controls preload="metadata" poster="final-images/anatomoves-img1.png"><source src="final-vid/Design Your Anatomy Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+				<div class="showcase-video-stage">
+					<video loop muted playsinline controls preload="metadata" poster="final-images/anatomoves-img1.png"><source src="final-vid/Design Your Anatomy Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+					<img src="" alt="" class="video-hover-preview" aria-hidden="true">
+				</div>
 			</div>
 	
 			<!-- 4 Full-Fill Images Below -->
@@ -593,9 +635,12 @@
 		</div>
 		
 		<div class="row showcase-media-row g-4">
-			<!-- Full-Width Autoplay Looping Video -->
+			<!-- Centered Looping Video with Hover Image Overlay -->
 			<div class="col-sm-12 col-md-12 col-lg-12">
-				<video class="w-100" autoplay loop muted playsinline controls preload="metadata" poster="final-images/dnd-img1.png"><source src="final-vid/Dungeons & Drawings AR App _ Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+				<div class="showcase-video-stage">
+					<video class="dndVideo" loop muted playsinline controls preload="none" poster="final-images/dnd-img1.png"><source data-src="final-vid/Dungeons & Drawings AR App _ Trailer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+					<img src="" alt="" class="video-hover-preview" aria-hidden="true">
+				</div>
 			</div>
 	
 			<!-- 4 Full-Fill Images Below -->
@@ -693,10 +738,10 @@
 			
 			<div class="row cross-link-row g-4">
 				<div class="col-sm-12 col-md-9 col-lg-10">
-					<img src="final-images/UI/anim-splash.png" class="img-fluid" loading="lazy" alt="See Animation Work">
+					<img src="final-images/UI/anim-splash.png" loading="lazy" alt="See Animation Work">
 				</div>
 				<div class="col-sm-12 col-md-3 col-lg-2 cross-link-btn-col">
-					<button class="nav-pill-btn" onclick="window.location.href='FINAL_ANIMATION.html'">SEE ANIMATION WORK</button>
+					<button class="nav-pill-btn" onclick="window.location.href='FINAL_ANIMATION.html'">Check it out!</button>
 				</div>
 			</div>
 		</div>
@@ -733,22 +778,44 @@
 		</div>
 	</div>
 
-	<!-- STICKY HIDE-ON-SCROLL SCRIPT -->
 	<script>
-		let lastScrollTop = 0;
-		const navbar = document.getElementById("mainNavbar");
+		document.querySelectorAll('.showcase-media-row').forEach((row) => {
+			const preview = row.querySelector('.video-hover-preview');
+			const thumbnails = row.querySelectorAll(':scope > div:not(:first-child) img');
 
-		window.addEventListener("scroll", function () {
-			let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+			if (!preview) return;
 
-			if (currentScroll > lastScrollTop && currentScroll > 80) {
-				navbar.classList.add("nav-hidden");
-			} else {
-				navbar.classList.remove("nav-hidden");
-			}
+			thumbnails.forEach((thumb) => {
+				thumb.addEventListener('mouseenter', () => {
+					preview.src = thumb.src;
+					preview.alt = thumb.alt;
+					preview.classList.add('is-visible');
+				});
 
-			lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+				thumb.addEventListener('mouseleave', () => {
+					preview.classList.remove('is-visible');
+				});
+			});
 		});
+
+		const dndVideo = document.querySelectorAll('video.dndVideo');
+		if ('IntersectionObserver' in window) {
+			const videoObserver = new IntersectionObserver((entries, observer) => {
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) return;
+					const video = entry.target;
+					const source = video.querySelector('source[data-src]');
+					if (source) {
+						source.src = source.dataset.src;
+						source.removeAttribute('data-src');
+						video.load();
+					}
+					observer.unobserve(video);
+				});
+			}, { rootMargin: '300px 0px' });
+
+			dndVideo.forEach((video) => videoObserver.observe(video));
+		}
 	</script>
 </body>
 </html>
