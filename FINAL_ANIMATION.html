@@ -150,6 +150,11 @@
 	}
 
 	/* Navigation */
+	.site-navbar {
+		position: sticky;
+		top: 0;
+		z-index: 1030;
+	}
 
 	.nav-pill-btn {
 		display: inline-flex;
@@ -159,11 +164,13 @@
 		color: #ffffff;
 		border: none;
 		border-radius: 999px;
+		font-family: inherit;
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
+		line-height: 1;
 		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-		transition: background-color 0.2s ease, transform 0.2s ease;
+		transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 		cursor: pointer;
 	}
 
@@ -174,12 +181,14 @@
 
 	.nav-brand-btn {
 		position: relative;
+		overflow: visible;
 	}
 
 	.nav-avatar {
 		position: absolute;
 		bottom: 0;
 		object-fit: contain;
+		object-position: bottom;
 	}
 
 	.nav-link-group {
@@ -264,7 +273,9 @@
 			padding-right: 4rem;
 		}
 		.site-navbar {
-			padding-top: 1.4rem;
+			padding-left: 4rem;
+			padding-right: 4rem;
+			padding-top: calc(14px + 0.55rem);
 			padding-bottom: 0.55rem;
 		}
 		.section-heading-row {
@@ -341,7 +352,9 @@
 			padding-right: 2.25rem;
 		}
 		.site-navbar {
-			padding-top: 1.3rem;
+			padding-left: 2.25rem;
+			padding-right: 2.25rem;
+			padding-top: calc(14px + 0.45rem);
 			padding-bottom: 0.45rem;
 		}
 		.section-heading-row {
@@ -415,7 +428,9 @@
 			padding-right: 1.25rem;
 		}
 		.site-navbar {
-			padding-top: 1.25rem;
+			padding-left: 1.25rem;
+			padding-right: 1.25rem;
+			padding-top: calc(14px + 0.4rem);
 			padding-bottom: 0.4rem;
 		}
 		.section-heading-row {
@@ -496,7 +511,7 @@
 	<!-- XS < 576,   SM >= 576,   MD >= 768,   LG >= 1024,   XL >= 1280,   2XL >= 1536 -->
 	<div class="container-fluid">
 		<!-- Navigation -->
-		<div class="row page-section site-navbar align-items-center" id="mainNavbar">
+		<div class="row site-navbar align-items-center" id="mainNavbar">
 			<div class="col-sm-12 col-md-4 col-lg-4">
 				<button class="nav-pill-btn nav-brand-btn" onclick="window.location.href='FINAL_HOME.html'">
 					<img src="final-images/me.png" alt="Sophia Reeder Avatar" class="nav-avatar">
