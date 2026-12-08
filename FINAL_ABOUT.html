@@ -50,13 +50,6 @@
 		letter-spacing: 0.14em;
 	}
 
-	.section-heading::after {
-		content: "";
-		flex: 1;
-		height: 1.5px;
-		background-color: #c3ccd6;
-	}
-
 	/* About Section */
 	.about-bio-text h1 {
 		font-family: 'Gochi Hand', cursive;
@@ -213,7 +206,7 @@
 		object-fit: contain;
 	}
 
-	/* Desktop (LG) */
+	/* CSS (LG) */
 	@media (min-width: 1024px) {
 		.page-section {
 			padding-left: 4rem;
@@ -292,7 +285,7 @@
 		}
 	}
 
-	/* Tablet (MD) */
+	/* CSS (MD) */
 	@media (min-width: 768px) and (max-width: 1023px) {
 		.page-section {
 			padding-left: 2.25rem;
@@ -371,7 +364,7 @@
 		}
 	}
 
-	/* Mobile (SM) */
+	/* CSS (SM) */
 	@media (max-width: 767px) {
 		.page-section {
 			padding-left: 1.25rem;
@@ -576,6 +569,7 @@
 	</div>
 
 	<script>
+		// Open alert after submitting form
 		const contactForm = document.getElementById('contactForm');
 
 		contactForm.onsubmit = function (event) {

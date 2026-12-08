@@ -33,21 +33,14 @@
 		color: #193b54;
 	}
 
-	/* Dark blue background */
+	/* Blue background */
 	.hero-base-layer,
 	.site-navbar,
 	.site-footer {
 		background-color: #193b54;
 	}
 
-	/* Hero mask */
-	.hero-mask-wrapper {
-		position: relative;
-		overflow: hidden;
-		user-select: none;
-	}
-
-	/* Hero visible layer */
+	/* Hero layers */
 	.hero-layer {
 		position: absolute;
 		top: 0;
@@ -69,7 +62,7 @@
 		background-size: 18px 18px;
 		color: #193b54;
 		clip-path: circle(0px at 50% 50%);
-		transition: clip-path 0.08s ease-out;
+		transition: clip-path 0.06s ease-out;
 		pointer-events: none;
 	}
 
@@ -82,15 +75,12 @@
 	.hero-intro {
 		font-size: clamp(0.95rem, 1.85vw, 1.9rem);
 		line-height: 1.35;
-		letter-spacing: 0.01em;
 		margin-bottom: clamp(2.25rem, 5.5vw, 5.25rem);
 	}
 
 	.hero-main-row {
 		position: relative;
 		display: flex;
-		align-items: flex-end;
-		justify-content: flex-start;
 		padding-bottom: clamp(18px, 2.8vw, 42px);
 	}
 
@@ -103,9 +93,9 @@
 		color: #193b54;
 		margin: 0;
 		position: relative;
-		z-index: 2;
 	}
 
+	/* Image */
 	.hero-character {
 		position: absolute;
 		right: 3%;
@@ -113,14 +103,12 @@
 		width: clamp(78px, 11.2vw, 165px);
 		height: auto;
 		object-fit: contain;
-		z-index: 2;
 	}
 
 	.hero-divider {
 		width: 100%;
 		height: 1.5px;
 		position: relative;
-		z-index: 1;
 	}
 
 	.hero-base-layer .hero-divider {
@@ -146,7 +134,7 @@
 		content: "";
 		flex: 1;
 		height: 1.5px;
-		background-color: #c3ccd6;
+		background-color: rgba(25, 59, 84, 0.35);
 	}
 
 	.featured-details h2 {
@@ -163,10 +151,10 @@
 		margin-bottom: 1.5rem;
 	}
 
-	/* Carousel Styling */
+	/* Carousel */
 	.carousel-section-row .card-img-top {
 		width: 100%;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: 16/9;
 		object-fit: cover;
 	}
 
@@ -185,14 +173,14 @@
 		padding-top: 1rem;
 	}
 
-	/* Navigation Styling */
+	/* Navigation */
 	.site-navbar {
 		position: sticky;
 		top: 0;
 		z-index: 1030;
 	}
 
-	/* Footer Styling */
+	/* Footer */
 	.site-footer {
 		color: #ffffff;
 	}
@@ -217,7 +205,7 @@
 	}
 
 	.footer-copy {
-		margin-top: 0.45rem !important;
+		margin-top: 0.45rem;
 		opacity: 0.9;
 	}
 
@@ -307,7 +295,7 @@
 		background-color: #ffffff;
 		color: #BC8CC3;
 		border: 1.5px solid #BC8CC3;
-		border-radius: 999px;
+		border-radius: 444px;
 		padding: 0.32rem 1.05rem;
 		font-size: 0.85rem;
 		font-weight: 400;
@@ -883,108 +871,141 @@
 
 	<!-- Cursor as mask for hero section -->
 	<script>
-	const heroBox = document.getElementById("heroMaskBox");
-	const revealLayer = document.getElementById("heroRevealLayer");
-	const circleSize = 180;
+		const heroBox = document.getElementById("heroMaskBox");
+		const revealLayer = document.getElementById("heroRevealLayer");
+		// How big the circle is
+		const circleSize = 180;
 
-	function moveSpotlight(event) {
-		const rect = heroBox.getBoundingClientRect();
-		const x = event.clientX - rect.left;
-		const y = event.clientY - rect.top;
+		// Runs every time the mouse moves inside heroBox
+		function moveSpotlight(event) {
+			// Find heroBox
+			const rect = heroBox.getBoundingClientRect();
+			// Get mouse X & Y position
+			const x = event.clientX - rect.left;
+			const y = event.clientY - rect.top;
+			// Mask layer where the mouse is
+			revealLayer.style.clipPath = "circle(" + circleSize + "px at " + x + "px " + y + "px)";
+		} // END OF FUNCTION
 
-		revealLayer.style.clipPath = "circle(" + circleSize + "px at " + x + "px " + y + "px)";
-	}
+		// When the mouse leaves heroBox
+		function hideSpotlight() {
+			// Shrink circle
+			revealLayer.style.clipPath = "circle(0px at 50% 50%)";
+		} //END OF FUNCTION
 
-	function hideSpotlight() {
-		revealLayer.style.clipPath = "circle(0px at 50% 50%)";
-	}
-
-	heroBox.onmousemove = moveSpotlight;
-	heroBox.onmouseleave = hideSpotlight;
+		heroBox.onmousemove = moveSpotlight;
+		heroBox.onmouseleave = hideSpotlight;
 	</script>
 
-	
 	<!-- Responsive Carousel -->
 	<script>
-	const smallScreen = window.matchMedia(
-		// same as SM media query
-		"(max-width: 767px)"
-	);
+		// Check if the screen width is 767px or smaller
+		const smallScreen = window.matchMedia(
+			// same as SM media query
+			"(max-width: 767px)"
+		);
 
-	function adjustCarouselCards() {
-		// UI carousel elements
-		const uiGroup1 = document.getElementById("ui-group-1");
-		const uiGroup2 = document.getElementById("ui-group-2");
-		const uiRow1 = document.getElementById("ui-row-1");
-		const uiRow2 = document.getElementById("ui-row-2");
-		const uiCard2 = document.getElementById("ui-card-2");
-		const uiCard3 = document.getElementById("ui-card-3");
-		const uiCard5 = document.getElementById("ui-card-5");
-		const uiCard6 = document.getElementById("ui-card-6");
+		const extraSlideIds = [
+			"ui-sm-slide-2",
+			"ui-sm-slide-3",
+			"ui-sm-slide-5",
+			"ui-sm-slide-6",
+			"anim-sm-slide-2",
+			"anim-sm-slide-3",
+			"anim-sm-slide-5"
+		];
 
-		// Animation carousel elements
-		const animGroup1 = document.getElementById("anim-group-1");
-		const animGroup2 = document.getElementById("anim-group-2");
-		const animRow1 = document.getElementById("anim-row-1");
-		const animRow2 = document.getElementById("anim-row-2");
-		const animCard2 = document.getElementById("anim-card-2");
-		const animCard3 = document.getElementById("anim-card-3");
-		const animCard5 = document.getElementById("anim-card-5");
+		function adjustCarouselCards() {
+			// UI carousel pieces
+			const uiGroup1 = document.getElementById("ui-group-1");
+			const uiGroup2 = document.getElementById("ui-group-2");
+			const uiRow1 = document.getElementById("ui-row-1");
+			const uiRow2 = document.getElementById("ui-row-2");
+			const uiCard2 = document.getElementById("ui-card-2");
+			const uiCard3 = document.getElementById("ui-card-3");
+			const uiCard5 = document.getElementById("ui-card-5");
+			const uiCard6 = document.getElementById("ui-card-6");
 
-		if (smallScreen.matches) {
-			// Move cards into single-card slides
-			if (!document.getElementById("ui-sm-slide-2")) {
-				makeSingleSlide("ui-sm-slide-2", uiCard2, uiGroup1);
-				makeSingleSlide("ui-sm-slide-3", uiCard3, document.getElementById("ui-sm-slide-2"));
-				makeSingleSlide("ui-sm-slide-5", uiCard5, uiGroup2);
-				makeSingleSlide("ui-sm-slide-6", uiCard6, document.getElementById("ui-sm-slide-5"));
+			// Animation carousel pieces
+			const animGroup1 = document.getElementById("anim-group-1");
+			const animGroup2 = document.getElementById("anim-group-2");
+			const animRow1 = document.getElementById("anim-row-1");
+			const animRow2 = document.getElementById("anim-row-2");
+			const animCard2 = document.getElementById("anim-card-2");
+			const animCard3 = document.getElementById("anim-card-3");
+			const animCard5 = document.getElementById("anim-card-5");
 
-				makeSingleSlide("anim-sm-slide-2", animCard2, animGroup1);
-				makeSingleSlide("anim-sm-slide-3", animCard3, document.getElementById("anim-sm-slide-2"));
-				makeSingleSlide("anim-sm-slide-5", animCard5, animGroup2);
-			} // END
+			// If the screen is small (767px or less)
+			if (smallScreen.matches) {
+				if (!document.getElementById("ui-sm-slide-2")) {
+					// UI cards split into their own slides
+					makeSingleSlide("ui-sm-slide-2", uiCard2, uiGroup1);
+					makeSingleSlide("ui-sm-slide-3", uiCard3, document.getElementById("ui-sm-slide-2"));
+					makeSingleSlide("ui-sm-slide-5", uiCard5, uiGroup2);
+					makeSingleSlide("ui-sm-slide-6", uiCard6, document.getElementById("ui-sm-slide-5"));
 
-		} else {
-			// Put cards back for MD and LG screens
-			if (document.getElementById("ui-sm-slide-2")) {
-				uiRow1.appendChild(uiCard2);
-				uiRow1.appendChild(uiCard3);
-				uiRow2.appendChild(uiCard5);
-				uiRow2.appendChild(uiCard6);
+					// Animation cards split into their own slides
+					makeSingleSlide("anim-sm-slide-2", animCard2, animGroup1);
+					makeSingleSlide("anim-sm-slide-3", animCard3, document.getElementById("anim-sm-slide-2"));
+					makeSingleSlide("anim-sm-slide-5", animCard5, animGroup2);
+				} // END OF IF
 
-				animRow1.appendChild(animCard2);
-				animRow1.appendChild(animCard3);
-				animRow2.appendChild(animCard5);
+			} else {
+				// If the screen is bigger than 767px, put the cards back into original rows
+				if (document.getElementById("ui-sm-slide-2")) {
+					// Pull out of old spot and put it in new row
+					uiRow1.appendChild(uiCard2);
+					uiRow1.appendChild(uiCard3);
+					uiRow2.appendChild(uiCard5);
+					uiRow2.appendChild(uiCard6);
 
-				// Reset first slide to active
-				uiGroup1.classList.add("active");
-				uiGroup2.classList.remove("active");
-				animGroup1.classList.add("active");
-				animGroup2.classList.remove("active");
-			} // END OF IF
+					animRow1.appendChild(animCard2);
+					animRow1.appendChild(animCard3);
+					animRow2.appendChild(animCard5);
 
-		} // END OF ELSE
+					// Remove empty mobile-only slide wrappers so carousel slide count returns to 2 groups
+					extraSlideIds.forEach(function (id) {
+						const slideEl = document.getElementById(id);
+						if (slideEl) {
+							slideEl.remove();
+						}
+					});
 
-	} // END OF FUNCTION
+					// Reset active slide states across both carousels
+					document.querySelectorAll("#uiCarouselInner .carousel-item").forEach(function (item) {
+						item.classList.remove("active");
+					});
+					document.querySelectorAll("#animCarouselInner .carousel-item").forEach(function (item) {
+						item.classList.remove("active");
+					});
 
-	// Helper to wrap one card in a new .carousel-item and place it right after previousSlide
-	function makeSingleSlide(newSlideId, cardColumn, previousSlide) {
-		const newSlide = document.createElement("div");
-		newSlide.id = newSlideId;
-		newSlide.className = "carousel-item sm-only-slide";
+					uiGroup1.classList.add("active");
+					animGroup1.classList.add("active");
+				} // END OF IF
 
-		const newRow = document.createElement("div");
-		newRow.className = "row g-4";
+			} // END OF ELSE
 
-		newRow.appendChild(cardColumn);
-		newSlide.appendChild(newRow);
-		previousSlide.after(newSlide);
-	}
+		} // END OF FUNCTION
 
-	// RUN FUNCTION
-	adjustCarouselCards();
-	// RUNS FUNCTION AGAIN WHEN SCREEN CROSSES 767px
-	smallScreen.addEventListener("change", adjustCarouselCards);
+		// Wrap one card and place it after previousSlide
+		function makeSingleSlide(newSlideId, cardColumn, previousSlide) {
+			// Create new slide wrapper div
+			const newSlide = document.createElement("div");
+			newSlide.id = newSlideId;
+			newSlide.className = "carousel-item sm-only-slide";
+			
+			// Create row div to hold card
+			const newRow = document.createElement("div");
+			newRow.className = "row g-4";
+
+			newRow.appendChild(cardColumn);
+			newSlide.appendChild(newRow);
+			previousSlide.after(newSlide);
+		}
+
+		adjustCarouselCards();
+		// Run when window resizes past 767px
+		smallScreen.addEventListener("change", adjustCarouselCards);
 	</script>
 </body>
 </html>

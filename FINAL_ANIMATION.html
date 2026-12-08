@@ -165,8 +165,6 @@
 		border: none;
 		border-radius: 999px;
 		font-family: inherit;
-		font-weight: 500;
-		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		line-height: 1;
 		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
@@ -266,7 +264,7 @@
 		object-fit: contain;
 	}
 
-	/* Desktop (LG) */
+	/* CSS (LG) */
 	@media (min-width: 1024px) {
 		.page-section {
 			padding-left: 4rem;
@@ -345,7 +343,7 @@
 		}
 	}
 
-	/* Tablet (MD) */
+	/* CSS (MD) */
 	@media (min-width: 768px) and (max-width: 1023px) {
 		.page-section {
 			padding-left: 2.25rem;
@@ -421,7 +419,7 @@
 		}
 	}
 
-	/* Mobile (SM) */
+	/* CSS (SM) */
 	@media (max-width: 767px) {
 		.page-section {
 			padding-left: 1.25rem;
@@ -743,7 +741,6 @@
 		// Loop through thumbnails
 		for (let i = 0; i < thumbs.length; i++) {
 			const thumb = thumbs[i];
-
 			// Find the matching preview overlay inside the same project row
 			const row = thumb.closest('.showcase-media-row');
 			const preview = row.querySelector('.video-hover-preview');
